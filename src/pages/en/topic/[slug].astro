@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TopicPage from '../../../components/TopicPage.astro';
+import { buildTopic } from '../../../lib/topic-page';
+import { TOPIC_DEFS, getContent } from '../../../data/topics';
+
+export function getStaticPaths() {
+  return TOPIC_DEFS.filter((d) => getContent(d.slug, 'en')).map((d) => ({
+    params: { slug: d.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const data = buildTopic('en', slug as string);
+if (!data) return Astro.redirect('/404');
+---
+<BaseLayout
+  title={data.content.metaTitle}
+  description={data.content.metaDescription}
+  path={data.path}
+  jsonLd={data.jsonLd}
+  locale="en"
+  htmlLang="en"
+  ogLocale="en_US"
+  alternates={data.alternates}
+  langSwitch={data.langSwitch}
+  ogImage={data.def.image || '/images/a-famosa-hero.webp'}
+>
+  <TopicPage def={data.def} content={data.content} locale="en" />
+</BaseLayout>

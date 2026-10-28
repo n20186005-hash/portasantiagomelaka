@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+import { SITE } from '../lib/seo';
+import type { Locale } from '../data/types';
+import { UI } from '../data/topics';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  jsonLd?: unknown[];
+  ogImage?: string;
+  locale: Locale;
+  htmlLang: string;
+  ogLocale: string;
+  alternates?: { hreflang: string; href: string }[];
+  langSwitch?: { code: Locale; label: string; href: string }[];
+  nav?: { label: string; href: string }[];
+}
+
+const {
+  title,
+  description,
+  path,
+  jsonLd = [],
+  ogImage = '/images/a-famosa-hero.webp',
+  locale,
+  htmlLang,
+  ogLocale,
+  alternates = [],
+  langSwitch = [],
+  nav: navProp,
+} = Astro.props;
+
+const ui = UI[locale];
+const canon = new URL(path, SITE).href;
+const fullOg = new URL(ogImage, SITE).href;
+const plusCode = '57R2+P4 Malacca, Malaysia';
+const mapsUrl = 'https://maps.app.goo.gl/GoR1cJtJjNYFLbq9A';
+const ratingText = `4.4 / 5 · 19,768 ${ui.ratingLabel}`;
+const ratingSync = '2026-10-19';
+
+const navMs = [
+  { label: 'Kisah', href: '/#kisah' },
+  { label: 'Lawatan', href: '/#lawatan' },
+  { label: 'Pengangkutan', href: '/#pengangkutan' },
+  { label: 'Sekitar', href: '/#sekitar' },
+  { label: 'Panduan', href: '/#panduan' },
+  { label: 'FAQ', href: '/#faq' },
+];
+const navOther = [{ label: ui.home, href: '/' }];
+const nav = navProp ?? (locale === 'ms' ? navMs : navOther);
+const siteName = 'Porta de Santiago (A Famosa) Melaka';
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#963d31" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <title>{title}</title>
+    <link rel="canonical" href={canon} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+
+    {alternates.map((a) => (
+      <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+    ))}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullOg} />
+    <meta property="og:image:alt" content={ui.ogImageAlt} />
+    <meta property="og:url" content={canon} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOg} />
+    <meta name="twitter:image:alt" content={ui.ogImageAlt} />
+
+    {jsonLd.map((data) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(data)}></script>
+    ))}
+
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-HXM22WWPKP');
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a href="/" aria-label={`${siteName} — ${ui.logoAria}`}>
+          <img class="site-logo" src="/logo.svg" width="360" height="88" alt={siteName} />
+        </a>
+        <nav class="nav-links" aria-label={ui.navMain}>
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+        {langSwitch.length > 0 && (
+          <nav class="lang-switch" aria-label={ui.langSwitch}>
+            {langSwitch.map((l) => (
+              <a
+                href={l.href}
+                class:list={[{ current: l.code === locale }]}
+                aria-current={l.code === locale ? 'true' : undefined}
+                hreflang={l.code === 'ms' ? 'ms-MY' : l.code === 'en' ? 'en' : 'zh-Hans'}
+              >{l.label}</a>
+            ))}
+          </nav>
+        )}
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <img class="footer-logo" src="/logo.svg" width="360" height="88" loading="lazy" alt={siteName} />
+          <p class="disclaimer">{ui.disclaimer}</p>
+          <p class="credits">{ui.credits}</p>
+          <p class="credits">{ui.addressPrefix}: Jln Kota, Banda Hilir, 75000 Melaka, Malaysia · {ui.plusCodeLabel} {plusCode} · {ratingText} ({ui.ratingSyncLabel}, {ratingSync}).</p>
+        </div>
+        <div class="footer-links" aria-label={ui.sourcesTitle}>
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        </div>
+      </div>
+      <div class="container sources" aria-labelledby="tajuk-sumber">
+        <h2 id="tajuk-sumber" class="sources-title">{ui.sourcesTitle}</h2>
+        <ul class="sources-list">
+          <li><a href={mapsUrl} target="_blank" rel="noopener noreferrer">Google Maps — A Famosa / Porta de Santiago</a></li>
+          <li><a href="https://www.mbmb.gov.my/ms/pelancongan/destinasi-menarik" target="_blank" rel="noopener noreferrer">Majlis Bandaraya Melaka Bersejarah (MBMB)</a></li>
+          <li><a href="https://ebrochures.malaysia.travel/en/malaysia-travel-guide/melaka/" target="_blank" rel="noopener noreferrer">Tourism Malaysia — panduan Melaka</a></li>
+          <li><a href="https://bas.my/basmymelaka.php" target="_blank" rel="noopener noreferrer">BAS.MY Melaka</a></li>
+          <li><a href="https://www.melaka.gov.my/" target="_blank" rel="noopener noreferrer">Portal Rasmi Kerajaan Negeri Melaka</a></li>
+          <li><a href="https://whc.unesco.org/en/list/1223" target="_blank" rel="noopener noreferrer">UNESCO — Melaka &amp; George Town</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,316 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { HOME } from '../data/home';
+import { topicsByCluster, CLUSTER_LABELS, getContent, localePath } from '../data/topics';
+import { SITE, canonical, faqSchema } from '../lib/seo';
+import type { Locale, Cluster } from '../data/types';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const h = HOME[locale];
+
+const ratingValue = 4.4;
+const ratingCount = 19768;
+const ratingSync = '2026-10-19';
+const ratingText =
+  locale === 'ms'
+    ? `4.4 / 5 · ${ratingCount} ulasan Google`
+    : locale === 'en'
+      ? `4.4 / 5 · ${ratingCount} Google reviews`
+      : `4.4 / 5 · ${ratingCount} 条 Google 评价`;
+
+const title = h.title;
+const description = h.description;
+const path = locale === 'ms' ? '/' : `/${locale}/`;
+const htmlLang = locale === 'ms' ? 'ms-MY' : locale === 'en' ? 'en' : 'zh-Hans';
+const ogLocale = locale === 'ms' ? 'ms_MY' : locale === 'en' ? 'en_US' : 'zh_CN';
+
+const alternates = [
+  { hreflang: 'ms-MY', href: canonical('/') },
+  { hreflang: 'en', href: canonical('/en/') },
+  { hreflang: 'zh-Hans', href: canonical('/zh/') },
+  { hreflang: 'x-default', href: canonical('/') },
+];
+
+const langSwitch = (['ms', 'en', 'zh'] as Locale[]).map((code) => ({
+  code,
+  label: code === 'ms' ? 'Bahasa' : code === 'en' ? 'English' : '中文',
+  href: canonical(code === 'ms' ? '/' : `/${code}/`),
+}));
+
+const localePrefix = locale === 'ms' ? '' : `${locale}/`;
+const nav = h.nav.map((n) => ({ label: n.label, href: `/${localePrefix}#${n.id}` }));
+
+const clusterOrder: Cluster[] = ['history', 'visit', 'food', 'nearby', 'itinerary'];
+const mapsUrl = 'https://maps.app.goo.gl/GoR1cJtJjNYFLbq9A';
+const plusCode = '57R2+P4 Malacca, Malaysia';
+const heroPriority = { fetchpriority: 'high' } as Record<string, string>;
+
+const attractionSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['TouristAttraction', 'LandmarksOrHistoricalBuildings'],
+  name: 'Porta de Santiago (A Famosa)',
+  alternateName: ['A Famosa', 'Porta de Santiago', 'Gerbang A Famosa', 'Kubu Portugis Melaka'],
+  description,
+  ...(SITE ? { url: canonical(path), image: [new URL('/images/a-famosa-hero.webp', SITE).href] } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Jln Kota, Banda Hilir',
+    postalCode: '75000',
+    addressLocality: 'Melaka',
+    addressRegion: 'Melaka',
+    addressCountry: 'MY',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 2.1916167,
+    longitude: 102.2503056,
+  },
+  hasMap: mapsUrl,
+  sameAs: [mapsUrl],
+  ...(SITE ? { mainEntityOfPage: { '@type': 'WebPage', '@id': canonical(path) } } : {}),
+  isAccessibleForFree: true,
+  publicAccess: true,
+  touristType: h.touristType,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
+  ],
+};
+
+const jsonLd = [attractionSchema, faqSchema(h.faq)];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  jsonLd={jsonLd}
+  locale={locale}
+  htmlLang={htmlLang}
+  ogLocale={ogLocale}
+  alternates={alternates}
+  langSwitch={langSwitch}
+  nav={nav}
+>
+  <main>
+    <section id="utama" class="hero" aria-labelledby="tajuk-utama">
+      <div class="hero-media" aria-hidden="true">
+        <img src="/images/a-famosa-hero.webp" width="1800" height="1197" alt="" {...heroPriority} />
+      </div>
+      <div class="container hero-content">
+        <div class="hero-kicker">{h.hero.kicker}</div>
+        <h1 id="tajuk-utama" class="display">{h.hero.h1a}<span>{h.hero.h1b}</span></h1>
+        <p class="hero-copy">{h.hero.copy}</p>
+        <p class="hero-rating">
+          <span class="stars" aria-hidden="true">★★★★☆</span>
+          <strong>{ratingText}</strong>
+          <span class="hero-rating-note">{h.hero.ratingNote}</span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={`/${localePrefix}#pengangkutan`}>{h.hero.cta1} <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href={`/${localePrefix}#lawatan`}>{h.hero.cta2}</a>
+        </div>
+        <div class="hero-facts" aria-label="Maklumat ringkas">
+          {h.hero.facts.map((f) => (
+            <div class="hero-fact"><strong>{f.value}</strong><span>{f.label}</span></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-answers" aria-labelledby="quick-title">
+      <div class="container">
+        <h2 id="quick-title" class="section-title">{h.quick.title}</h2>
+        <div class="quick-grid">
+          {h.quick.items.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              <p>{item.body} <a href={item.linkHref} target="_blank" rel="noopener noreferrer">{item.linkText}</a></p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="kisah">
+      <div class="container intro-grid">
+        <div class="arch-frame">
+          <img src="/images/porta-de-santiago.webp" width="1400" height="1050" loading="lazy" alt="Porta de Santiago, bahagian gerbang A Famosa yang masih kekal" />
+        </div>
+        <div class="story-copy">
+          <div class="eyebrow">{h.story.eyebrow}</div>
+          <h2 class="section-title">{h.story.title}</h2>
+          <p class="lead">{h.story.lead}</p>
+          <p>{h.story.p2}</p>
+          <div class="timeline" aria-label="Garis masa ringkas A Famosa">
+            {h.story.timeline.map((t) => (
+              <div class="timeline-item"><b>{t.year}</b><span>{t.text}</span></div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="container alias-band" aria-labelledby="tajuk-nama">
+        <h2 id="tajuk-nama" class="alias-title">{h.story.aliasTitle}</h2>
+        <ul class="alias-list">
+          {h.story.aliases.map((item) => (
+            <li><b>{item.label}</b><span>{item.note}</span></li>
+          ))}
+        </ul>
+        <p class="alias-note">{h.story.aliasNote}</p>
+      </div>
+    </section>
+
+    <section id="lawatan" class="visit-band">
+      <div class="container visit-grid">
+        <div>
+          <div class="eyebrow">{h.visit.eyebrow}</div>
+          <h2 class="section-title">{h.visit.title}</h2>
+          <p class="lead" style="color:#d9e5e2">{h.visit.lead}</p>
+        </div>
+        <div>
+          <div class="info-stack">
+            {h.visit.rows.map((row) => (
+              <div class="info-row">
+                <span>{row.label}</span>
+                <strong>{row.isRating ? ratingText : row.value}</strong>
+              </div>
+            ))}
+          </div>
+          {h.visit.notes.map((note) => <div class="note">{note}</div>)}
+        </div>
+      </div>
+    </section>
+
+    <section id="pengangkutan" class="transit">
+      <div class="container">
+        <div class="eyebrow">{h.transit.eyebrow}</div>
+        <h2 class="section-title">{h.transit.title}</h2>
+        <p class="lead">{h.transit.lead}</p>
+
+        <div class="route-grid">
+          {h.transit.routes.map((r) => (
+            <article class="route">
+              <span class="num">{r.num}</span><span class="tag">{r.tag}</span>
+              <h3>{r.title}</h3>
+              <p>{r.body}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            title={h.transit.mapTitle}
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d787130.31755294!2d101.64689142211579!3d2.6752425921997673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d1f1e0a3a7681d%3A0xc2e4da7ca10e63b5!2sA%20Famosa!5e1!3m2!1sms!2smy!4v1786528437571!5m2!1sms!2smy"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="makanan" class="split-section" aria-labelledby="tajuk-makanan">
+      <div class="split-image">
+        <img src="/images/asam-pedas.webp" width="900" height="1200" loading="lazy" alt="Hidangan asam pedas ikan pari, makanan yang terkenal di Melaka" />
+      </div>
+      <div class="split-content">
+        <div class="eyebrow">{h.food.eyebrow}</div>
+        <h2 id="tajuk-makanan" class="section-title">{h.food.title}</h2>
+        <p>{h.food.p}</p>
+        <ul class="food-list">
+          {h.food.items.map((item) => (
+            <li><b>{item.name}</b> — {item.desc}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="sekitar">
+      <div class="container">
+        <div class="eyebrow">{h.nearby.eyebrow}</div>
+        <h2 class="section-title">{h.nearby.title}</h2>
+        <p class="lead">{h.nearby.lead}</p>
+        <div class="nearby-grid">
+          {h.nearby.places.slice(0, 2).map((place) => (
+            <article class="place">
+              {place.img && <img src={place.img} width="1200" height="900" loading="lazy" alt={place.title} />}
+              <div class="place-copy"><h3>{place.title}</h3><p>{place.desc}</p></div>
+            </article>
+          ))}
+          <div class="place-stack">
+            {h.nearby.places.slice(2).map((place) => (
+              <article class="place" style="background:linear-gradient(145deg,#9a3b30,#5d2925);">
+                <div aria-hidden="true" style="position:absolute;inset:0;display:grid;place-items:center;opacity:.18;font:700 8rem Georgia,serif">M</div>
+                <div class="place-copy"><h3>{place.title}</h3><p>{place.desc}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+        <ul class="nearby-list">
+          {h.nearby.list.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section id="praktikal" style="padding-top:0">
+      <div class="container">
+        <div class="rule"></div>
+        <div style="padding-top:4rem">
+          <div class="eyebrow">{h.practical.eyebrow}</div>
+          <h2 class="section-title">{h.practical.title}</h2>
+          <div class="plan-grid">
+            {h.practical.cards.map((card) => (
+              <article class="plan-card">
+                <div class="icon" aria-hidden="true">{card.icon}</div>
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panduan" class="topic-hub">
+      <div class="container">
+        <div class="eyebrow">{h.hub.eyebrow}</div>
+        <h2 class="section-title">{h.hub.title}</h2>
+        <p class="lead">{h.hub.lead}</p>
+        {clusterOrder.map((c) => (
+          <div class="hub-cluster">
+            <h3>{CLUSTER_LABELS[locale][c]}</h3>
+            <div class="hub-grid">
+              {topicsByCluster(c).map((t) => (
+                <a class="hub-card" href={localePath(locale, t.slug)}>{getContent(t.slug, locale)?.h1 ?? t.slug}</a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="container faq-wrap">
+        <div>
+          <div class="eyebrow">{h.faqEyebrow}</div>
+          <h2 class="section-title">{h.faqHeading}</h2>
+          <p class="lead">{h.faqIntro}</p>
+        </div>
+        <div class="faq-list">
+          {h.faq.map((item, index) => (
+            <details open={index === 0}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

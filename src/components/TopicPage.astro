@@ -1,0 +1,97 @@
+---
+import {
+  getTopicDef,
+  getContent,
+  CLUSTER_LABELS,
+  UI,
+  type TopicDef,
+  type TopicContent,
+  type Locale,
+} from '../data/topics';
+
+interface Props {
+  def: TopicDef;
+  content: TopicContent;
+  locale: Locale;
+}
+const { def, content, locale } = Astro.props;
+const ui = UI[locale];
+
+const clusterLabel = CLUSTER_LABELS[locale][def.cluster];
+const homeLabel = ui.home;
+const base = locale === 'ms' ? '' : `/${locale}`;
+
+const related = def.related
+  .map((slug) => {
+    const d = getTopicDef(slug);
+    const c = getContent(slug, locale);
+    if (!d || !c) return null;
+    return { slug, cluster: CLUSTER_LABELS[locale][d.cluster], h1: c.h1 };
+  })
+  .filter((x): x is { slug: string; cluster: string; h1: string } => Boolean(x));
+---
+
+<article class="topic">
+  <div class="container topic-head">
+    <nav class="breadcrumb" aria-label={ui.breadcrumbAria}>
+      <a href="/">{homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      {locale === 'ms'
+        ? <a href="/#panduan">{clusterLabel}</a>
+        : <span>{clusterLabel}</span>}
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{content.h1}</span>
+    </nav>
+    <div class="eyebrow">{clusterLabel}</div>
+    <h1 class="display topic-title">{content.h1}</h1>
+    <p class="lead">{content.intro}</p>
+    {content.keywords?.length > 0 && (
+      <p class="topic-kw">{ui.relatedSearches}: {content.keywords.join(' · ')}</p>
+    )}
+  </div>
+
+  {def.image && (
+    <div class="container">
+      <div class="topic-banner">
+        <img src={def.image} width="1600" height="900" loading="lazy" alt={content.h1} />
+      </div>
+    </div>
+  )}
+
+  <div class="container topic-body">
+    {content.sections.map((sec) => (
+      <section class="topic-section">
+        <h2>{sec.heading}</h2>
+        <p>{sec.body}</p>
+      </section>
+    ))}
+  </div>
+
+  {content.faq.length > 0 && (
+    <div class="container topic-faq">
+      <h2 class="section-title">{ui.faqTitle}</h2>
+      <div class="faq-list">
+        {content.faq.map((item, i) => (
+          <details open={i === 0}>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {related.length > 0 && (
+    <div class="container related">
+      <h2 class="section-title">{ui.relatedTitle}</h2>
+      <div class="related-grid">
+        {related.map((t) => (
+          <a class="related-card" href={`${base}/${t.slug}/`}>
+            <span class="related-cluster">{t.cluster}</span>
+            <strong>{t.h1}</strong>
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
+</article>

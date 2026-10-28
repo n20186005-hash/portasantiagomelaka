@@ -8,7 +8,16 @@ const site = 'https://portasantiagomelaka.com';
 
 export default defineConfig({
   site: site || undefined,
-  integrations: site ? [sitemap()] : [],
+  integrations: site
+    ? [
+        sitemap({
+          i18n: {
+            defaultLocale: 'ms',
+            locales: { ms: 'ms-MY', en: 'en', zh: 'zh-Hans' },
+          },
+        }),
+      ]
+    : [],
   vite: {
     plugins: [tailwindcss()],
   },
