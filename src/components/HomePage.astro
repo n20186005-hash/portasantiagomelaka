@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { HOME } from '../data/home';
-import { topicsByCluster, CLUSTER_LABELS, getContent, localePath } from '../data/topics';
+import { topicsByCluster, CLUSTER_LABELS, getContent, localePath, UI } from '../data/topics';
 import { SITE, canonical, faqSchema } from '../lib/seo';
 import type { Locale, Cluster } from '../data/types';
 
@@ -10,6 +10,7 @@ interface Props {
 }
 const { locale } = Astro.props;
 const h = HOME[locale];
+const ui = UI[locale];
 
 const ratingValue = 4.4;
 const ratingCount = 19768;
@@ -117,7 +118,7 @@ const jsonLd = [attractionSchema, faqSchema(h.faq)];
           <a class="btn btn-primary" href={`/${localePrefix}#pengangkutan`}>{h.hero.cta1} <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href={`/${localePrefix}#lawatan`}>{h.hero.cta2}</a>
         </div>
-        <div class="hero-facts" aria-label="Maklumat ringkas">
+        <div class="hero-facts" aria-label={ui.heroFactsAria}>
           {h.hero.facts.map((f) => (
             <div class="hero-fact"><strong>{f.value}</strong><span>{f.label}</span></div>
           ))}
@@ -142,14 +143,14 @@ const jsonLd = [attractionSchema, faqSchema(h.faq)];
     <section id="kisah">
       <div class="container intro-grid">
         <div class="arch-frame">
-          <img src="/images/porta-de-santiago.webp" width="1400" height="1050" loading="lazy" alt="Porta de Santiago, bahagian gerbang A Famosa yang masih kekal" />
+          <img src="/images/porta-de-santiago.webp" width="1400" height="1050" loading="lazy" alt={ui.portaAlt} />
         </div>
         <div class="story-copy">
           <div class="eyebrow">{h.story.eyebrow}</div>
           <h2 class="section-title">{h.story.title}</h2>
           <p class="lead">{h.story.lead}</p>
           <p>{h.story.p2}</p>
-          <div class="timeline" aria-label="Garis masa ringkas A Famosa">
+          <div class="timeline" aria-label={ui.timelineAria}>
             {h.story.timeline.map((t) => (
               <div class="timeline-item"><b>{t.year}</b><span>{t.text}</span></div>
             ))}
@@ -217,7 +218,7 @@ const jsonLd = [attractionSchema, faqSchema(h.faq)];
 
     <section id="makanan" class="split-section" aria-labelledby="tajuk-makanan">
       <div class="split-image">
-        <img src="/images/asam-pedas.webp" width="900" height="1200" loading="lazy" alt="Hidangan asam pedas ikan pari, makanan yang terkenal di Melaka" />
+        <img src="/images/asam-pedas.webp" width="900" height="1200" loading="lazy" alt={ui.asamAlt} />
       </div>
       <div class="split-content">
         <div class="eyebrow">{h.food.eyebrow}</div>

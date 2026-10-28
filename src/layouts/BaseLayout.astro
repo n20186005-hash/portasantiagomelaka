@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { SITE } from '../lib/seo';
 import type { Locale } from '../data/types';
-import { UI } from '../data/topics';
+import { UI, SOURCES } from '../data/topics';
 
 interface Props {
   title: string;
@@ -36,7 +36,6 @@ const ui = UI[locale];
 const canon = new URL(path, SITE).href;
 const fullOg = new URL(ogImage, SITE).href;
 const plusCode = '57R2+P4 Malacca, Malaysia';
-const mapsUrl = 'https://maps.app.goo.gl/GoR1cJtJjNYFLbq9A';
 const ratingText = `4.4 / 5 · 19,768 ${ui.ratingLabel}`;
 const ratingSync = '2026-10-19';
 
@@ -141,12 +140,9 @@ const siteName = 'Porta de Santiago (A Famosa) Melaka';
       <div class="container sources" aria-labelledby="tajuk-sumber">
         <h2 id="tajuk-sumber" class="sources-title">{ui.sourcesTitle}</h2>
         <ul class="sources-list">
-          <li><a href={mapsUrl} target="_blank" rel="noopener noreferrer">Google Maps — A Famosa / Porta de Santiago</a></li>
-          <li><a href="https://www.mbmb.gov.my/ms/pelancongan/destinasi-menarik" target="_blank" rel="noopener noreferrer">Majlis Bandaraya Melaka Bersejarah (MBMB)</a></li>
-          <li><a href="https://ebrochures.malaysia.travel/en/malaysia-travel-guide/melaka/" target="_blank" rel="noopener noreferrer">Tourism Malaysia — panduan Melaka</a></li>
-          <li><a href="https://bas.my/basmymelaka.php" target="_blank" rel="noopener noreferrer">BAS.MY Melaka</a></li>
-          <li><a href="https://www.melaka.gov.my/" target="_blank" rel="noopener noreferrer">Portal Rasmi Kerajaan Negeri Melaka</a></li>
-          <li><a href="https://whc.unesco.org/en/list/1223" target="_blank" rel="noopener noreferrer">UNESCO — Melaka &amp; George Town</a></li>
+          {SOURCES.map((s) => (
+            <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label[locale]}</a></li>
+          ))}
         </ul>
       </div>
     </footer>

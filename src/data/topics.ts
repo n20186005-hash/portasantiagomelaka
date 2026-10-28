@@ -53,6 +53,10 @@ export const UI: Record<Locale, {
   faqTitle: string;
   relatedTitle: string;
   ogImageAlt: string;
+  heroFactsAria: string;
+  timelineAria: string;
+  portaAlt: string;
+  asamAlt: string;
 }> = {
   ms: {
     home: 'Utama',
@@ -73,6 +77,10 @@ export const UI: Record<Locale, {
     faqTitle: 'Soalan lazim',
     relatedTitle: 'Panduan berkaitan',
     ogImageAlt: 'Gerbang batu Porta de Santiago, baki kubu A Famosa di Banda Hilir, Melaka',
+    heroFactsAria: 'Maklumat ringkas',
+    timelineAria: 'Garis masa ringkas A Famosa',
+    portaAlt: 'Porta de Santiago, bahagian gerbang A Famosa yang masih kekal',
+    asamAlt: 'Hidangan asam pedas ikan pari, makanan yang terkenal di Melaka',
   },
   en: {
     home: 'Home',
@@ -93,6 +101,10 @@ export const UI: Record<Locale, {
     faqTitle: 'Frequently asked questions',
     relatedTitle: 'Related guides',
     ogImageAlt: 'Stone gateway of Porta de Santiago, the remaining wall of A Famosa in Banda Hilir, Melaka',
+    heroFactsAria: 'Quick facts',
+    timelineAria: 'Brief A Famosa timeline',
+    portaAlt: 'Porta de Santiago, the remaining gateway of A Famosa',
+    asamAlt: 'Asam pedas stingray, a popular dish in Melaka',
   },
   zh: {
     home: '首页',
@@ -113,8 +125,65 @@ export const UI: Record<Locale, {
     faqTitle: '常见问题',
     relatedTitle: '相关指南',
     ogImageAlt: 'Porta de Santiago 石质城门，马六甲 Banda Hilir 的 A Famosa 残余城墙',
+    heroFactsAria: '简要信息',
+    timelineAria: 'A Famosa 简史时间线',
+    portaAlt: 'Porta de Santiago，A Famosa 残存的城门',
+    asamAlt: '亚参巴哨魟鱼，马六甲知名料理',
   },
 };
+
+// Pautan sumber luaran. Label ditempatkan dalam tiga bahasa supaya tidak berlaku
+// kekeliruan bahasa pada footer (nama rasmi institusi kekal dalam bentuk asalnya).
+export const SOURCES: { url: string; label: Record<Locale, string> }[] = [
+  {
+    url: 'https://maps.app.goo.gl/GoR1cJtJjNYFLbq9A',
+    label: {
+      ms: 'Google Maps — A Famosa / Porta de Santiago',
+      en: 'Google Maps — A Famosa / Porta de Santiago',
+      zh: 'Google 地图 — A Famosa / Porta de Santiago',
+    },
+  },
+  {
+    url: 'https://www.mbmb.gov.my/ms/pelancongan/destinasi-menarik',
+    label: {
+      ms: 'Majlis Bandaraya Melaka Bersejarah (MBMB)',
+      en: 'Melaka Historic City Council (MBMB)',
+      zh: '马六甲历史城市政厅 (MBMB)',
+    },
+  },
+  {
+    url: 'https://ebrochures.malaysia.travel/en/malaysia-travel-guide/melaka/',
+    label: {
+      ms: 'Tourism Malaysia — panduan Melaka',
+      en: 'Tourism Malaysia — Melaka guide',
+      zh: '马来西亚旅游局 — 马六甲指南',
+    },
+  },
+  {
+    url: 'https://bas.my/basmymelaka.php',
+    label: {
+      ms: 'BAS.MY Melaka',
+      en: 'BAS.MY Melaka',
+      zh: 'BAS.MY 马六甲',
+    },
+  },
+  {
+    url: 'https://www.melaka.gov.my/',
+    label: {
+      ms: 'Portal Rasmi Kerajaan Negeri Melaka',
+      en: 'Official Portal of the Melaka State Government',
+      zh: '马六甲州政府官方网站',
+    },
+  },
+  {
+    url: 'https://whc.unesco.org/en/list/1223',
+    label: {
+      ms: 'UNESCO — Melaka & George Town',
+      en: 'UNESCO — Melaka & George Town',
+      zh: '联合国教科文组织 — 马六甲与乔治市',
+    },
+  },
+];
 
 const I = '/images';
 
