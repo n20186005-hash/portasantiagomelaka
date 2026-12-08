@@ -174,9 +174,9 @@ export const attractionDetailPhotos: Record<string, { image: string; source: str
     "image": "/images/nearby/submarine-museum-detail.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Submarine_Museum_-_Interior.JPG",
     "alt": [
-      "Ruang dalam kapal selam di Klebang",
-      "Interior of the submarine at Klebang",
-      "吉里望潜艇博物馆的艇舱"
+      "Ruang pameran di Muzium Kapal Selam, Klebang",
+      "Inside the Submarine Museum at Klebang",
+      "吉里望潜艇博物馆内景"
     ]
   },
   "islamic-museum": {
@@ -201,9 +201,9 @@ export const attractionDetailPhotos: Record<string, { image: string; source: str
     "image": "/images/nearby/cheng-hoon-teng-detail.webp",
     "source": "https://commons.wikimedia.org/wiki/File:2016_Malakka%2C_%C5%9Awi%C4%85tynia_Cheng_Hoon_Teng_%2805%29.jpg",
     "alt": [
-      "Perincian di Tokong Cheng Hoon Teng",
-      "A detail at Cheng Hoon Teng Temple",
-      "青云亭建筑细部"
+      "Suasana ibadat di Tokong Cheng Hoon Teng",
+      "Worship at Cheng Hoon Teng Temple",
+      "青云亭内的祭祀场景"
     ]
   }
 };
