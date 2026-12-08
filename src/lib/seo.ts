@@ -37,7 +37,7 @@ export function breadcrumbSchema(items: Crumb[]) {
   };
 }
 
-export function webPageSchema(url: string, name: string, description: string, inLanguage: string) {
+export function webPageSchema(url: string, name: string, description: string, inLanguage: string, attraction = 'Porta de Santiago (A Famosa)') {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -46,7 +46,7 @@ export function webPageSchema(url: string, name: string, description: string, in
     description,
     url,
     isPartOf: { '@type': 'WebSite', name: 'Porta de Santiago (A Famosa) Melaka', url: SITE },
-    about: { '@type': 'TouristAttraction', name: 'Porta de Santiago (A Famosa)' },
+    about: { '@type': 'TouristAttraction', name: attraction },
     inLanguage,
   };
 }

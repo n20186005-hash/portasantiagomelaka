@@ -2,12 +2,13 @@
 // Memisahkan metadata bahasa-neutral (TopicDef) daripada kandungan setiap bahasa
 // (TopicContent dalam src/data/content/{ms,en,zh}.ts).
 //
-// URL: ms di akar "/{slug}/" (x-default), en "/en/{slug}/", zh "/zh/{slug}/".
+// URLs: /topic/{slug}/, /en/topic/{slug}/ and /zh/topic/{slug}/.
 
 import type { Locale, Cluster, TopicDef, TopicContent } from './types';
 export type { Locale, Cluster, TopicDef, TopicContent } from './types';
 import { msContent } from './content/ms';
 import { enContent } from './content/en';
+import { attractionDefs, attractionContent } from './attractions';
 import { zhContent } from './content/zh';
 
 // Label kluster dalam tiga bahasa.
@@ -229,6 +230,8 @@ export const TOPIC_DEFS: TopicDef[] = [
   { slug: 'jonker-walk', cluster: 'nearby', image: `${I}/asam-pedas.webp`, related: ['jonker-street-makan', 'dutch-square', 'sehari-budaya-melaka'] },
   { slug: 'muzium-baba-nyonya', cluster: 'nearby', image: `${I}/asam-pedas.webp`, related: ['masakan-nyonya', 'jonker-walk', 'melaka-unesco'] },
 
+  ...attractionDefs,
+
   // ===================== ITINERARY (4) =====================
   { slug: 'separuh-hari-banda-hilir', cluster: 'itinerary', image: `${I}/a-famosa-hero.webp`, related: ['jalan-ke-dutch-square', 'gereja-st-paul', 'jonker-walk', 'tiket-a-famosa'] },
   { slug: 'sehari-budaya-melaka', cluster: 'itinerary', image: `${I}/dutch-square.webp`, related: ['separuh-hari-banda-hilir', 'muzium-samudera', 'jonker-walk', 'masa-terbaik-a-famosa'] },
@@ -237,9 +240,9 @@ export const TOPIC_DEFS: TopicDef[] = [
 ];
 
 const CONTENT: Record<Locale, Record<string, TopicContent>> = {
-  ms: msContent,
-  en: enContent,
-  zh: zhContent,
+  ms: { ...msContent, ...attractionContent.ms },
+  en: { ...enContent, ...attractionContent.en },
+  zh: { ...zhContent, ...attractionContent.zh },
 };
 
 export function getTopicDef(slug: string): TopicDef | undefined {
@@ -251,7 +254,7 @@ export function getContent(slug: string, locale: Locale): TopicContent | undefin
 }
 
 export function localePath(locale: Locale, slug: string): string {
-  return locale === 'ms' ? `/${slug}/` : `/${locale}/${slug}/`;
+  return `${locale === 'ms' ? '' : `/${locale}`}/topic/${slug}/`;
 }
 
 export function topicsByCluster(cluster: Cluster): TopicDef[] {

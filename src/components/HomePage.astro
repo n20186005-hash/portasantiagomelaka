@@ -284,7 +284,7 @@ const jsonLd = [attractionSchema, faqSchema(h.faq)];
         <h2 class="section-title">{h.hub.title}</h2>
         <p class="lead">{h.hub.lead}</p>
         {clusterOrder.map((c) => (
-          <div class="hub-cluster">
+          <div class="hub-cluster" id={`panduan-${c}`}>
             <h3>{CLUSTER_LABELS[locale][c]}</h3>
             <div class="hub-grid">
               {topicsByCluster(c).map((t) => (

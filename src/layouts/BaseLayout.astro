@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { SITE } from '../lib/seo';
 import type { Locale } from '../data/types';
-import { UI, SOURCES } from '../data/topics';
+import { UI, SOURCES, CLUSTER_LABELS } from '../data/topics';
 
 interface Props {
   title: string;
@@ -10,6 +10,7 @@ interface Props {
   path: string;
   jsonLd?: unknown[];
   ogImage?: string;
+  ogImageAlt?: string;
   locale: Locale;
   htmlLang: string;
   ogLocale: string;
@@ -24,6 +25,7 @@ const {
   path,
   jsonLd = [],
   ogImage = '/images/a-famosa-hero.webp',
+  ogImageAlt,
   locale,
   htmlLang,
   ogLocale,
@@ -47,7 +49,8 @@ const navMs = [
   { label: 'Panduan', href: '/#panduan' },
   { label: 'FAQ', href: '/#faq' },
 ];
-const navOther = [{ label: ui.home, href: '/' }];
+const homePath = locale === 'ms' ? '/' : `/${locale}/`;
+const navOther = [{ label: ui.home, href: homePath }, { label: CLUSTER_LABELS[locale].nearby, href: `${homePath}#panduan-nearby` }];
 const nav = navProp ?? (locale === 'ms' ? navMs : navOther);
 const siteName = 'Porta de Santiago (A Famosa) Melaka';
 ---
@@ -77,13 +80,13 @@ const siteName = 'Porta de Santiago (A Famosa) Melaka';
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={fullOg} />
-    <meta property="og:image:alt" content={ui.ogImageAlt} />
+    <meta property="og:image:alt" content={ogImageAlt ?? ui.ogImageAlt} />
     <meta property="og:url" content={canon} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullOg} />
-    <meta name="twitter:image:alt" content={ui.ogImageAlt} />
+    <meta name="twitter:image:alt" content={ogImageAlt ?? ui.ogImageAlt} />
 
     {jsonLd.map((data) => (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(data)}></script>
@@ -100,7 +103,7 @@ const siteName = 'Porta de Santiago (A Famosa) Melaka';
   <body>
     <header class="site-header">
       <div class="container nav-wrap">
-        <a href="/" aria-label={`${siteName} — ${ui.logoAria}`}>
+        <a href={homePath} aria-label={`${siteName} — ${ui.logoAria}`}>
           <img class="site-logo" src="/logo.svg" width="360" height="88" alt={siteName} />
         </a>
         <nav class="nav-links" aria-label={ui.navMain}>

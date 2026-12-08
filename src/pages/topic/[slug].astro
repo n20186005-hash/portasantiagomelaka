@@ -1,4 +1,5 @@
 ---
+import { attractionPhotos } from '../../data/attraction-photos';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TopicPage from '../../components/TopicPage.astro';
 import { buildTopic } from '../../lib/topic-page';
@@ -13,6 +14,7 @@ export function getStaticPaths() {
 const { slug } = Astro.params;
 const data = buildTopic('ms', slug as string);
 if (!data) return Astro.redirect('/404');
+const photo = attractionPhotos[data.def.slug];
 ---
 <BaseLayout
   title={data.content.metaTitle}
@@ -24,7 +26,8 @@ if (!data) return Astro.redirect('/404');
   ogLocale="ms_MY"
   alternates={data.alternates}
   langSwitch={data.langSwitch}
-  ogImage={data.def.image || '/images/a-famosa-hero.webp'}
+  ogImage={photo?.image || data.def.image || '/images/a-famosa-hero.webp'}
+  ogImageAlt={photo ? data.content.h1 : undefined}
 >
   <TopicPage def={data.def} content={data.content} locale="ms" />
 </BaseLayout>

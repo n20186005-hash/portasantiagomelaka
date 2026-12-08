@@ -1,3 +1,4 @@
+import { existingVisit } from '../data/existing-visits';
 import { SITE, canonical, faqSchema, breadcrumbSchema, webPageSchema } from './seo';
 import {
   getTopicDef,
@@ -35,16 +36,15 @@ export function buildTopic(locale: Locale, slug: string): TopicPageData | null {
   const canon = canonical(path);
   const clusterLabel: Record<Cluster, string> = CLUSTER_LABELS[locale];
 
+  const homePath = locale === 'ms' ? '/' : `/${locale}/`;
   const crumbs = [
-    { name: HOME_LABEL[locale], path: '/' },
-    locale === 'ms'
-      ? { name: clusterLabel[def.cluster], path: '/#panduan' }
-      : { name: clusterLabel[def.cluster], path: '/' },
+    { name: HOME_LABEL[locale], path: homePath },
+    { name: clusterLabel[def.cluster], path: `${homePath}#panduan-${def.cluster}` },
     { name: content.h1, path },
   ];
 
   const jsonLd = [
-    webPageSchema(canon, content.h1, content.metaDescription, IN_LANGUAGE[locale]),
+    webPageSchema(canon, content.h1, content.metaDescription, IN_LANGUAGE[locale], (content.visit ?? existingVisit(slug, locale))?.query),
     breadcrumbSchema(crumbs),
     faqSchema(content.faq),
   ];

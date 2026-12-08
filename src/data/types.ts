@@ -16,6 +16,16 @@ export interface TopicContent {
   sections: { heading: string; body: string }[];
   faq: { q: string; a: string }[];
   updated: string;
+  visit?: {
+    address: string;
+    query: string;
+    operator?: string;
+    hours?: string;
+    admission?: string;
+    transport: string;
+    source: string;
+    rating?: { score: number; count: number; checked: string };
+  };
 }
 
 // Metadata bahasa-neutral untuk satu topik (slug sama merentasi ketiga-tiga bahasa).

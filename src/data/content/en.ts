@@ -702,7 +702,7 @@ export const enContent: Record<string, TopicContent> = {
       { heading: 'Day 1: heritage', body: 'Arrive, check in, then do A Famosa, St. Paul’s Hill, Dutch Square and Jonker at night.' },
       { heading: 'Day 2: food & around', body: 'Morning for a museum or Taming Sari Tower, midday Nyonya food, afternoon return to KL.' },
       { heading: 'Transport', body: 'About a 2-hour drive depending on traffic; express buses also run to Melaka Sentral.' },
-      { heading: 'Stay tip', a: 'Staying in the city centre makes the heritage zone walkable.' },
+      { heading: 'Stay tip', body: 'Staying in the city centre makes the heritage zone walkable.' },
     ],
     faq: [
       { q: 'How long is the drive from KL?', a: 'Roughly 2 hours depending on traffic; express buses also go to Melaka Sentral.' },
