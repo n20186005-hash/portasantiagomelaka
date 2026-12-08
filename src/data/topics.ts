@@ -220,7 +220,7 @@ export const TOPIC_DEFS: TopicDef[] = [
   { slug: 'jonker-street-makan', cluster: 'food', image: `${I}/asam-pedas.webp`, related: ['jonker-walk', 'cenderahati-kuih-nyonya', 'satay-celup'] },
 
   // ===================== NEARBY (9) =====================
-  { slug: 'jalan-ke-dutch-square', cluster: 'nearby', image: `${I}/dutch-square.webp`, related: ['dutch-square', 'stadthuys-christ-church', 'gereja-st-paul', 'porta-de-santiago'] },
+  { slug: 'jalan-ke-dutch-square', cluster: 'nearby', image: `${I}/dutch-square.webp`, related: ['dutch-square', 'stadthuys-christ-church', 'gereja-st-paul', 'porta-de-santiago', 'pasar-bridge', 'hang-tuah-bridge'] },
   { slug: 'gereja-st-paul', cluster: 'nearby', image: `${I}/st-paul-church.webp`, related: ['bukit-st-paul', 'porta-de-santiago', 'dutch-square'] },
   { slug: 'stadthuys-christ-church', cluster: 'nearby', image: `${I}/dutch-square.webp`, related: ['dutch-square', 'jalan-ke-dutch-square', 'a-famosa-belanda-british'] },
   { slug: 'dutch-square', cluster: 'nearby', image: `${I}/dutch-square.webp`, related: ['stadthuys-christ-church', 'jalan-ke-dutch-square', 'jonker-walk'] },
@@ -233,7 +233,7 @@ export const TOPIC_DEFS: TopicDef[] = [
   ...attractionDefs,
 
   // ===================== ITINERARY (4) =====================
-  { slug: 'separuh-hari-banda-hilir', cluster: 'itinerary', image: `${I}/a-famosa-hero.webp`, related: ['jalan-ke-dutch-square', 'gereja-st-paul', 'jonker-walk', 'tiket-a-famosa'] },
+  { slug: 'separuh-hari-banda-hilir', cluster: 'itinerary', image: `${I}/a-famosa-hero.webp`, related: ['jalan-ke-dutch-square', 'gereja-st-paul', 'jonker-walk', 'tiket-a-famosa', 'pasar-bridge', 'hang-tuah-bridge', 'kampung-chetti', 'chetti-museum'] },
   { slug: 'sehari-budaya-melaka', cluster: 'itinerary', image: `${I}/dutch-square.webp`, related: ['separuh-hari-banda-hilir', 'muzium-samudera', 'jonker-walk', 'masa-terbaik-a-famosa'] },
   { slug: 'melaka-2-hari-dari-kl', cluster: 'itinerary', image: `${I}/a-famosa-hero.webp`, related: ['sehari-budaya-melaka', 'cara-ke-a-famosa', 'masakan-nyonya'] },
   { slug: 'keluarga-hujung-minggu-melaka', cluster: 'itinerary', image: `${I}/a-famosa-hero.webp`, related: ['a-famosa-bersama-keluarga', 'menara-taming-sari', 'sehari-budaya-melaka'] },

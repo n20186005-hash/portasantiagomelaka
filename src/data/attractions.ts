@@ -4,6 +4,8 @@ import { LOCALES, type Locale, type TopicContent, type TopicDef } from './types'
 
 type Translation = [ms: string, en: string, zh: string];
 const travel = {
+  chetti: ['Dari Jonker Walk, teruskan ke Jalan Gajah Berang. Jika menggunakan e-hailing, pilih tarikan yang tepat atau turun di gerbang bergajah.', 'From Jonker Walk, continue towards Jalan Gajah Berang. If taking a ride, select the exact attraction or get out at the elephant gateway.', '从鸡场街往 Jalan Gajah Berang 走。搭乘网约车时可选择具体景点，或在象雕村门下车。'],
+  river: ['Dari Dataran Belanda, ikut laluan awam di tepi Sungai Melaka ke arah Kampung Hulu. Gunakan peta untuk memilih pangkal jambatan yang betul.', 'From Dutch Square, take the public walkway along the Melaka River towards Kampung Hulu. Use the map to find the correct bridge approach.', '从荷兰红场沿马六甲河的公共步道往甘榜乌鲁方向走，按地图辨认对应的桥头。'],
   kota: ['Dari Porta de Santiago, berjalan melalui Jalan Kota ke pusat warisan. Gunakan lintasan jalan di sekitar Dataran Belanda.', 'From Porta de Santiago, follow Jalan Kota into the heritage quarter. Use marked crossings around Dutch Square.', '从圣地亚哥城门沿 Jalan Kota 走入历史街区，在荷兰红场周围使用有标线的过街处。'],
   harmoni: ['Dari Dataran Belanda, seberangi Sungai Melaka ke sebelah Jonker dan ikut peta ke pintu masuk tempat ibadat. Di Tengkera, teruskan dengan e-hailing jika tidak mahu berjalan jauh.', 'Cross the Melaka River from Dutch Square to the Jonker side and follow the map to the place of worship. Take a ride to Tengkera if you prefer a shorter walk.', '从荷兰红场过河到鸡场街一侧，按地图找到宗教场所入口。前往丁格拉时，如想少走路，可搭乘网约车。'],
   morten: ['Dari pusat warisan, ikut laluan sungai ke arah hulu dan gunakan peta untuk memilih jambatan atau jalan masuk yang terdekat.', 'From the heritage quarter, follow the river upstream and use the map to choose the nearest bridge or access street.', '从历史街区沿河往上游走，再用地图选择离目的地最近的桥或入口道路。'],
@@ -27,6 +29,12 @@ const sources: Record<string, string> = {
   jmm, perzim, ayer: mapGuide, pantai: mapGuide, kota: jmm,
 };
 const placeSources: Record<string, string> = {
+  'kampung-chetti': 'https://melaka.gov.my/kerajaan/info-negeri/kebudayaan.html',
+  'chetti-museum': 'https://visitmelaka.com.my/index.php/culture-heritagemenu/heritage/45-chitty-museum',
+  'sri-muthu-mariamman-chetti': 'https://melakachetti.com/our-temples/',
+  'sri-kailasanathar-chetti': 'https://melakachetti.com/our-temples/',
+  'hang-tuah-bridge': 'https://commons.wikimedia.org/wiki/File:Hang_Tuah_Bridge.JPG',
+  'pasar-bridge': 'https://www.muo.gov.my/data/dokumen/permohonan/pelan_tindakan_dokumen/34/Pelan_Tindakan_Smart_City_MBMB_2020.pdf#page=28',
   'kampung-hulu': 'https://www.mbmb.gov.my/index.php/ms/pelancongan/tempat-ibadat/masjid',
   'tengkera-mosque': 'https://www.mbmb.gov.my/index.php/ms/pelancongan/tempat-ibadat/masjid',
   'villa-sentosa': 'https://www.mbmb.gov.my/ms/pelancongan/tempat-bersejarah/kampung-morten',
@@ -42,6 +50,8 @@ const placeSources: Record<string, string> = {
 };
 
 const etiquette: Record<keyof typeof travel, Translation> = {
+  chetti: ['Gunakan lorong awam, minta izin sebelum memotret penghuni dan patuhi arahan di tempat ibadat.', 'Use public lanes, ask before photographing residents and follow instructions at places of worship.', '请走公共村道，拍摄居民前先征得同意，并遵守宗教场所的现场指引。'],
+  river: ['Perhatikan perubahan aras antara laluan tebing dan jalan. Gunakan lintasan bertanda apabila perlu menyeberangi jalan raya.', 'Watch for changes in level between the riverside path and the street. Use marked crossings where you need to cross a road.', '留意河岸步道和街面的高差。需要横穿马路时请走标线过街处。'],
   kota: ['Di lorong sempit, berdiri di tepi untuk membaca papan penerangan atau mengambil foto.', 'On narrow streets, step to the side to read signs or take photos.', '在窄街上读说明牌或拍照时，请靠边站。'],
   harmoni: ['Pakai pakaian sopan, ikut arahan tentang kasut dan elakkan mengambil foto semasa ibadat.', 'Dress modestly, follow footwear instructions and avoid photographing worship in progress.', '穿着得体，按现场指引脱鞋，礼拜期间避免拍照。'],
   morten: ['Kekal di lorong awam. Minta izin sebelum mengambil foto penghuni atau memasuki halaman rumah.', 'Stay on public lanes. Ask before photographing residents or entering a yard.', '沿公共村道走。拍摄居民或进入院落前，先征得同意。'],
@@ -54,6 +64,7 @@ const etiquette: Record<keyof typeof travel, Translation> = {
 };
 
 const schedules: Record<string, Translation> = {
+  'chetti-museum': ['Selasa–Ahad 09:00–17:30. Tutup pada Isnin.', 'Tuesday–Sunday 09:00–17:30. Closed Monday.', '周二至周日 09:00–17:30，周一闭馆。'],
   'architecture-museum': ['Setiap hari 09:00–17:00. Tutup pada dua hari pertama Aidilfitri dan pada Aidiladha.', 'Daily 09:00–17:00. Closed on the first two days of Aidilfitri and on Aidiladha.', '每日 09:00–17:00。开斋节头两天及宰牲节闭馆。'],
 };
 
@@ -73,7 +84,8 @@ const labels = {
 
 export const attractionDefs: TopicDef[] = places.map(([slug, , , , , group]) => {
   const related = places.filter((p) => p[0] !== slug && p[5] === group).slice(0, 2).map((p) => p[0]);
-  return { slug, cluster: 'nearby', image: attractionPhotos[slug]?.image ?? '', related: [...related, 'porta-de-santiago'] };
+  const oldTownWalk = group === 'chetti' || group === 'river' ? 'separuh-hari-banda-hilir' : 'porta-de-santiago';
+  return { slug, cluster: 'nearby', image: attractionPhotos[slug]?.image ?? '', related: [...related, oldTownWalk] };
 });
 
 export const attractionContent = {} as Record<Locale, Record<string, TopicContent>>;

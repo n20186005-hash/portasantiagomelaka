@@ -142,5 +142,29 @@ export const attractionPhotos: Record<string, { image: string; source: string }>
   "jonker-walk": {
     "image": "/images/nearby/jonker-walk.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Malacca_Malaysia_Jonker-Walk-Arch-and-Tamil-Methodist-Church-01.jpg"
+  },
+  "kampung-chetti": {
+    "image": "/images/nearby/kampung-chetti.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Chitti_Village.JPG"
+  },
+  "chetti-museum": {
+    "image": "/images/nearby/chetti-museum.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Chitty_Museum.JPG"
+  },
+  "sri-muthu-mariamman-chetti": {
+    "image": "/images/nearby/sri-muthu-mariamman-chetti.webp",
+    "source": "https://melakachetti.com/our-temples/"
+  },
+  "sri-kailasanathar-chetti": {
+    "image": "/images/nearby/sri-kailasanathar-chetti.webp",
+    "source": "https://melakachetti.com/our-temples/"
+  },
+  "hang-tuah-bridge": {
+    "image": "/images/nearby/hang-tuah-bridge.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Hang_Tuah_Bridge.JPG"
+  },
+  "pasar-bridge": {
+    "image": "/images/nearby/pasar-bridge.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasar_Bridge_1.jpg"
   }
 };
