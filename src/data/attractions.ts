@@ -1,3 +1,5 @@
+import { attractionDetails } from './attraction-details';
+import { attractionManagement } from './attraction-management';
 import { places } from './attraction-places';
 import { attractionPhotos } from './attraction-photos';
 import { LOCALES, type Locale, type TopicContent, type TopicDef } from './types';
@@ -39,6 +41,13 @@ const placeSources: Record<string, string> = {
   'tengkera-mosque': 'https://www.mbmb.gov.my/index.php/ms/pelancongan/tempat-ibadat/masjid',
   'villa-sentosa': 'https://www.mbmb.gov.my/ms/pelancongan/tempat-bersejarah/kampung-morten',
   'submarine-museum': guide,
+  'st-peters-church': 'https://mjdiocese.my/parishes',
+  'st-francis-xavier': 'https://mjdiocese.my/parishes',
+  'cheng-hoon-teng': 'https://www.malaysia.travel/explore/diverse-religious-heritages-in-melaka-that-are-a-must-see',
+  'poh-san-teng': 'https://www.chenghoonteng.org.my/burial.html',
+  'bukit-cina': 'https://www.chenghoonteng.org.my/burial.html',
+  'butterfly-reptile-sanctuary': 'https://www.butterflyreptile.com/',
+  'malaysia-heritage-studios': 'https://mail.visitmelaka.com.my/index.php/nature-adventure/recreation/125-malaysia-heritage-studios',
   'pantai-klebang': 'https://www.malaysia.travel/explore/pantai-klebang',
   'architecture-museum': 'https://www.jmm.gov.my/ms/content/muzium-seni-bina-malaysia',
   'independence-memorial': 'https://www.jmm.gov.my/en/node/5627',
@@ -64,28 +73,66 @@ const etiquette: Record<keyof typeof travel, Translation> = {
 };
 
 const schedules: Record<string, Translation> = {
-  'chetti-museum': ['Selasa–Ahad 09:00–17:30. Tutup pada Isnin.', 'Tuesday–Sunday 09:00–17:30. Closed Monday.', '周二至周日 09:00–17:30，周一闭馆。'],
+  'chetti-museum': ['Lawatan melalui janji temu. Hubungi komuniti Chetti sebelum datang.', 'Visits are by appointment. Contact the Chetti community before coming.', '按预约开放。出发前请联系仄迪社群。'],
+  'butterfly-reptile-sanctuary': ['Harian 09:00–17:30, kemasukan terakhir 16:30.', 'Daily 09:00–17:30, last entry 16:30.', '每日 09:00–17:30，最晚 16:30 入园。'],
   'architecture-museum': ['Setiap hari 09:00–17:00. Tutup pada dua hari pertama Aidilfitri dan pada Aidiladha.', 'Daily 09:00–17:00. Closed on the first two days of Aidilfitri and on Aidiladha.', '每日 09:00–17:00。开斋节头两天及宰牲节闭馆。'],
 };
 
 const labels = {
   visit: ['Cadangan lawatan', 'Visiting tips', '游览建议'],
-  route: ['Laluan lawatan', 'Visiting route', '游览路线'],
-  drive: ['Cara ke sini', 'Getting here', '交通方式'],
   where: ['Di manakah pintu masuk?', 'How do I find the entrance?', '怎样找到入口？'],
   highlight: ['Apakah yang patut saya lihat dahulu?', 'What should I look at first?', '到了先看什么？'],
   pair: ['Tarikan mana yang sesuai digabungkan?', 'What can I visit on the same outing?', '可以和哪里一起游览？'],
   time: ['Bila patut saya datang?', 'When should I visit?', '什么时候适合来？'],
-  access: ['Bagaimana merancang laluan balik?', 'How should I plan the return?', '如何安排回程？'],
+  photo: ['Di mana sudut foto yang sesuai?', 'Where is a good photo angle?', '在哪里拍照合适？'],
   etiquette: ['Panduan di lokasi', 'On-site etiquette', '现场游览须知'],
   timeAdvice: ['Mulakan awal untuk mengurangkan berjalan pada waktu tengah hari. Semak jadual premis sebelum memasuki ruang berpagar.', 'Start early to spend less time walking at midday. Check current venue access before entering gated areas.', '可早点出发，少在正午步行。进入设门禁的区域前，先确认当天的参观安排。'],
-  returnAdvice: ['Simpan pin pintu masuk sebagai titik pulang dan pilih jalan awam utama untuk sambungan perjalanan.', 'Save the entrance as your return point and use the main public street for your onward journey.', '先保存入口定位作为回程参照，再从公共主路前往下一站。'],
 } satisfies Record<string, Translation>;
+
+const nextStop: Record<string, string> = {
+  'cheng-hoon-teng': 'kampung-kling',
+  'kampung-kling': 'sri-poyyatha',
+  'sri-poyyatha': 'cheng-hoon-teng',
+  'kampung-hulu': 'pasar-bridge',
+  'st-francis-xavier': 'middleburg-bastion',
+  'st-peters-church': 'kampung-morten',
+  'kampung-morten': 'villa-sentosa',
+  'villa-sentosa': 'st-peters-church',
+  'bukit-cina': 'poh-san-teng',
+  'poh-san-teng': 'hang-li-poh-well',
+  'hang-li-poh-well': 'poh-san-teng',
+  'st-johns-fort': 'portuguese-settlement',
+  'portuguese-settlement': 'st-johns-fort',
+  'melaka-straits-mosque': 'porta-de-santiago',
+  'middleburg-bastion': 'st-francis-xavier',
+  'independence-memorial': 'architecture-museum',
+  'islamic-museum': 'architecture-museum',
+  'architecture-museum': 'islamic-museum',
+  'governors-museum': 'dutch-graveyard',
+  'peoples-museum': 'islamic-museum',
+  'dutch-graveyard': 'governors-museum',
+  'hang-jebat-tomb': 'hang-kasturi-tomb',
+  'hang-kasturi-tomb': 'hang-jebat-tomb',
+  'tengkera-mosque': 'kampung-chetti',
+  'submarine-museum': 'pantai-klebang',
+  'pantai-klebang': 'submarine-museum',
+  'melaka-zoo': 'melaka-crocodile-park',
+  'melaka-botanical-garden': 'melaka-zoo',
+  'melaka-crocodile-park': 'melaka-zoo',
+  'butterfly-reptile-sanctuary': 'melaka-botanical-garden',
+  'malaysia-heritage-studios': 'melaka-botanical-garden',
+  'kampung-chetti': 'chetti-museum',
+  'chetti-museum': 'sri-muthu-mariamman-chetti',
+  'sri-muthu-mariamman-chetti': 'sri-kailasanathar-chetti',
+  'sri-kailasanathar-chetti': 'kampung-chetti',
+  'hang-tuah-bridge': 'kampung-morten',
+  'pasar-bridge': 'hang-tuah-bridge',
+};
 
 export const attractionDefs: TopicDef[] = places.map(([slug, , , , , group]) => {
   const related = places.filter((p) => p[0] !== slug && p[5] === group).slice(0, 2).map((p) => p[0]);
   const oldTownWalk = group === 'chetti' || group === 'river' ? 'separuh-hari-banda-hilir' : 'porta-de-santiago';
-  return { slug, cluster: 'nearby', image: attractionPhotos[slug]?.image ?? '', related: [...related, oldTownWalk] };
+  return { slug, cluster: 'nearby', image: attractionPhotos[slug]?.image ?? '', related: [...new Set([nextStop[slug], ...related, oldTownWalk])] };
 });
 
 export const attractionContent = {} as Record<Locale, Record<string, TopicContent>>;
@@ -93,32 +140,48 @@ LOCALES.forEach((locale, i) => {
   attractionContent[locale] = Object.fromEntries(places.map(([slug, en, ms, zh, address, group, msDetail, enDetail, zhDetail, msTip, enTip, zhTip]) => {
     const name = [ms, en, zh][i];
     const detail = [msDetail, enDetail, zhDetail][i];
-    const related = places.find((p) => p[0] !== slug && p[5] === group);
+    const related = places.find((p) => p[0] === nextStop[slug]);
     const next = related ? [related[2], related[1], related[3]][i] : 'Porta de Santiago';
-    const route = [`1. Tiba di ${address}. 2. ${detail} 3. Sambung ke ${next}.`, `1. Arrive at ${address}. 2. ${detail} 3. Continue to ${next}.`, `1. 抵达 ${address}。2. ${detail} 3. 接着前往${next}。`][i];
+    const tip = [msTip, enTip, zhTip][i];
     const title = [`${name}: Panduan lawatan di Melaka`, `${name}: How to Visit in Melaka`, `${name}游览指南｜马六甲`][i];
-    const operator = ({
-      'villa-sentosa': ['Muzium persendirian keluarga', 'Private family museum', '家族经营的私人博物馆'],
-      'submarine-museum': ['Perbadanan Muzium Melaka (PERZIM)', 'Melaka Museums Corporation (PERZIM)', '马六甲博物馆机构（PERZIM）'],
-    } satisfies Record<string, Translation>)[slug as 'villa-sentosa' | 'submarine-museum']
-      ?? (group === 'jmm' ? ['Jabatan Muzium Malaysia', 'Department of Museums Malaysia', '马来西亚博物馆局']
-        : group === 'perzim' ? ['Perbadanan Muzium Melaka (PERZIM)', 'Melaka Museums Corporation (PERZIM)', '马六甲博物馆机构（PERZIM）'] : undefined);
+    const { background, viewpoint } = attractionDetails[slug];
+    const responsibility = attractionManagement[slug];
+    const hours = schedules[slug]?.[i];
+    const route = [
+      [`Cari pintu masuk di ${address} dengan peta.`, detail, `Sambung ke ${next} jika masih ada masa.`],
+      [`Find the entrance or approach on ${address} using the map.`, detail, `Continue to ${next} if time allows.`],
+      [`按地图从 ${address} 找到入口或步行接驳点。`, detail, `时间充裕可接着前往${next}。`],
+    ][i];
+    const mapName = group === 'river' ? ms : en;
+    const nextByCar = slug === 'melaka-straits-mosque' || slug === 'butterfly-reptile-sanctuary';
+    if (nextByCar) route[2] = [`Teruskan dengan kereta atau e-hailing ke ${next}.`, `Continue by car or ride-hail to ${next}.`, `如要接着去${next}，建议搭车或自驾。`][i];
     return [slug, {
       h1: name, metaTitle: title, metaDescription: detail, intro: detail, keywords: [],
       sections: [
-        { heading: labels.visit[i], body: [msTip, enTip, zhTip][i] },
-        { heading: labels.route[i], body: route },
+        { heading: labels.visit[i], body: tip },
         { heading: labels.etiquette[i], body: etiquette[group][i] },
       ],
       faq: [
-        { q: labels.where[i], a: travel[group][i] },
-        { q: labels.highlight[i], a: detail },
+        { q: labels.where[i], a: tip },
+        { q: labels.highlight[i], a: background[i] },
         { q: labels.pair[i], a: next },
-        { q: labels.time[i], a: labels.timeAdvice[i] },
-        { q: labels.access[i], a: labels.returnAdvice[i] },
+        { q: labels.time[i], a: hours ?? labels.timeAdvice[i] },
+        { q: labels.photo[i], a: viewpoint[i] },
       ],
       updated: '2026-12-08',
-      visit: { address: `${address}, Melaka`, query: en, operator: operator?.[i], hours: schedules[slug]?.[i], transport: travel[group][i], source: placeSources[slug] ?? sources[group] ?? guide },
+      attraction: {
+        background: background[i],
+        viewpoint: viewpoint[i],
+        route,
+        responsibility: { ...responsibility, name: responsibility.name[i] },
+      },
+      visit: {
+        address: `${address}, Melaka`,
+        query: mapName,
+        hours,
+        transport: travel[group][i],
+        source: placeSources[slug] ?? sources[group] ?? guide,
+      },
     } satisfies TopicContent];
   }));
 });

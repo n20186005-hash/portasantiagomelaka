@@ -44,6 +44,8 @@ const langSwitch = (['ms', 'en', 'zh'] as Locale[]).map((code) => ({
 const localePrefix = locale === 'ms' ? '' : `${locale}/`;
 const nav = h.nav.map((n) => ({ label: n.label, href: `/${localePrefix}#${n.id}` }));
 
+const nearbyFeatured = ['cheng-hoon-teng', 'kampung-morten', 'pasar-bridge', 'chetti-museum', 'melaka-straits-mosque', 'melaka-botanical-garden'];
+const allNearby = { ms: 'Lihat semua tarikan berdekatan', en: 'See all nearby attractions', zh: '查看全部周边景点' }[locale];
 const clusterOrder: Cluster[] = ['history', 'visit', 'food', 'nearby', 'itinerary'];
 const mapsUrl = 'https://maps.app.goo.gl/GoR1cJtJjNYFLbq9A';
 const plusCode = '57R2+P4 Malacca, Malaysia';
@@ -256,6 +258,15 @@ const jsonLd = [attractionSchema, faqSchema(h.faq)];
         <ul class="nearby-list">
           {h.nearby.list.map((item) => <li>{item}</li>)}
         </ul>
+        <div class="hub-cluster">
+          <h3>{CLUSTER_LABELS[locale].nearby}</h3>
+          <div class="hub-grid">
+            {nearbyFeatured.map((slug) => (
+              <a class="hub-card" href={localePath(locale, slug)}>{getContent(slug, locale)?.h1}</a>
+            ))}
+          </div>
+          <p><a class="text-link" href="#panduan-nearby">{allNearby}</a></p>
+        </div>
       </div>
     </section>
 

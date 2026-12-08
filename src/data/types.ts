@@ -16,6 +16,12 @@ export interface TopicContent {
   sections: { heading: string; body: string }[];
   faq: { q: string; a: string }[];
   updated: string;
+  attraction?: {
+    background: string;
+    viewpoint: string;
+    route: string[];
+    responsibility: { name: string; source: string; role?: 'contact' };
+  };
   visit?: {
     address: string;
     query: string;

@@ -244,3 +244,7 @@ footer { background:#221f1c; color:#cfc3b4; padding:3rem 0; }
 .lang-switch a:hover{color:var(--brick);border-color:var(--line)}
 .lang-switch a.current{color:#fff;background:var(--brick);border-color:var(--brick)}
 @media (max-width:760px){.lang-switch{margin-left:auto}}
+
+.topic-about { padding-block: .5rem 0; }
+.topic-about + .container .topic-banner { margin-top: 1.25rem; }
+.topic-section ol { list-style: decimal; padding-inline-start: 1.5rem; }

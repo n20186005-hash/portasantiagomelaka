@@ -168,3 +168,42 @@ export const attractionPhotos: Record<string, { image: string; source: string }>
     "source": "https://commons.wikimedia.org/wiki/File:Pasar_Bridge_1.jpg"
   }
 };
+
+export const attractionDetailPhotos: Record<string, { image: string; source: string; alt: [string, string, string] }> = {
+  "submarine-museum": {
+    "image": "/images/nearby/submarine-museum-detail.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Submarine_Museum_-_Interior.JPG",
+    "alt": [
+      "Ruang dalam kapal selam di Klebang",
+      "Interior of the submarine at Klebang",
+      "吉里望潜艇博物馆的艇舱"
+    ]
+  },
+  "islamic-museum": {
+    "image": "/images/nearby/islamic-museum-detail.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Melaka_Islamic_Museum_-_Exhibition_Hall.jpg",
+    "alt": [
+      "Ruang pameran Muzium Islam Melaka",
+      "Exhibition hall at Melaka Islamic Museum",
+      "马六甲伊斯兰博物馆展厅"
+    ]
+  },
+  "hang-tuah-bridge": {
+    "image": "/images/nearby/hang-tuah-bridge-detail.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:Melaka_River_2.jpg",
+    "alt": [
+      "Sungai Melaka menghala ke Jambatan Hang Tuah",
+      "Melaka River looking towards Hang Tuah Bridge",
+      "马六甲河朝汉都亚桥方向的河景"
+    ]
+  },
+  "cheng-hoon-teng": {
+    "image": "/images/nearby/cheng-hoon-teng-detail.webp",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Malakka%2C_%C5%9Awi%C4%85tynia_Cheng_Hoon_Teng_%2805%29.jpg",
+    "alt": [
+      "Perincian di Tokong Cheng Hoon Teng",
+      "A detail at Cheng Hoon Teng Temple",
+      "青云亭建筑细部"
+    ]
+  }
+};
