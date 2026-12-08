@@ -503,7 +503,7 @@ export const enContent: Record<string, TopicContent> = {
       { heading: 'Access', body: 'A short climb from Porta de Santiago, about a few minutes up the hill.' },
     ],
     faq: [
-      { q: 'Is there an entrance fee?', a: 'The ruins area is open and usually free to visit; check on-site notices.' },
+      { q: 'Is there an entrance fee?', a: 'The open hilltop ruins are free to visit.' },
       { q: 'How long is the climb?', a: 'A short climb from Porta de Santiago, roughly a few minutes.' },
       { q: 'Can you see the sea?', a: 'Yes, there is a view toward the Straits of Melaka from the top.' },
       { q: 'Is it shaded?', a: 'Partial; bring water as midday can be hot.' },
@@ -518,7 +518,7 @@ export const enContent: Record<string, TopicContent> = {
     intro: 'The Stadthuys and Christ Church are the most iconic red buildings at Dutch Square, built in the Dutch era.',
     sections: [
       { heading: 'The Stadthuys', body: 'The Dutch administrative building now houses a museum. It is among the oldest Dutch-style structures in Southeast Asia.' },
-      { heading: 'Christ Church', body: 'The red-walled church beside the Stadthuys was built in the 18th century. The exterior is free to view; the interior may follow hours.' },
+      { heading: 'Christ Church', body: 'The red-walled church beside the Stadthuys was built in the 18th century. View the exterior from the public square. For the interior, follow the parish visitor schedule.' },
       { heading: 'Getting there', body: 'A few minutes’ walk through the heritage zone from A Famosa.' },
       { heading: 'Photo spot', body: 'The red square is a top photo location; watch for passing vehicles.' },
     ],
@@ -526,7 +526,7 @@ export const enContent: Record<string, TopicContent> = {
       { q: 'Is Christ Church free to enter?', a: 'The exterior is free to view. The Stadthuys museum charges; check official hours.' },
       { q: 'How far from A Famosa?', a: 'A few minutes’ walk through the heritage zone.' },
       { q: 'What is the Stadthuys now?', a: 'It houses a museum on Melaka’s history and administration.' },
-      { q: 'Why are the buildings red?', a: 'The red colour is a Dutch-era feature covering the Stadthuys and Christ Church.' },
+      { q: 'Why are the buildings red?', a: 'The red façades give the square its present-day identity and link the church and former administrative buildings visually.' },
     ],
     updated: '2026-10-27',
   },
@@ -543,7 +543,7 @@ export const enContent: Record<string, TopicContent> = {
       { heading: 'Nearby', body: 'Jonker Walk is a short walk away for food and shopping.' },
     ],
     faq: [
-      { q: 'Why are the buildings red?', a: 'The red colour is a Dutch-era feature covering the Stadthuys and Christ Church.' },
+      { q: 'Why are the buildings red?', a: 'The red façades give the square its present-day identity and link the church and former administrative buildings visually.' },
       { q: 'Can I take photos?', a: 'Yes, the open square is a popular photo location; watch for vehicles.' },
       { q: 'Is it free?', a: 'The plaza is public and free; museums charge separately.' },
       { q: 'How to get there from A Famosa?', a: 'A short walk through the heritage zone.' },
@@ -623,7 +623,7 @@ export const enContent: Record<string, TopicContent> = {
       { heading: 'Crowd tip', body: 'Weekends are busy; earlier arrival means easier browsing.' },
     ],
     faq: [
-      { q: 'When is Jonker Walk active?', a: 'The night market is usually Friday–Sunday afternoon to night; other shops operate by day.' },
+      { q: 'When is Jonker Walk active?', a: 'Plan the night market for Friday–Sunday. Visit during the day for shops and shophouse façades.' },
       { q: 'How far from A Famosa?', a: 'About 10–15 minutes’ walk through the heritage zone.' },
       { q: 'Family friendly?', a: 'Yes, though crowded; keep children close.' },
       { q: 'What is special?', a: 'Antiques, Nyonya food and a lively heritage atmosphere.' },

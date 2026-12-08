@@ -1,3 +1,4 @@
+import { visitorGuide } from '../data/visitor-guide';
 import { existingVisit } from '../data/existing-visits';
 import { SITE, canonical, faqSchema, breadcrumbSchema, webPageSchema } from './seo';
 import {
@@ -43,10 +44,12 @@ export function buildTopic(locale: Locale, slug: string): TopicPageData | null {
     { name: content.h1, path },
   ];
 
+  const visit = content.visit ?? existingVisit(slug, locale);
+  const guide = visitorGuide(slug, locale, content, visit);
   const jsonLd = [
-    webPageSchema(canon, content.h1, content.metaDescription, IN_LANGUAGE[locale], (content.visit ?? existingVisit(slug, locale))?.query),
+    webPageSchema(canon, content.h1, content.metaDescription, IN_LANGUAGE[locale], visit?.query),
     breadcrumbSchema(crumbs),
-    faqSchema(content.faq),
+    faqSchema(guide?.faq ?? content.faq),
   ];
 
   const alternates = [

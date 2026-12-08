@@ -10,6 +10,8 @@ import {
   type Locale,
 } from '../data/topics';
 
+import VisitorGuide from './VisitorGuide.astro';
+import { visitorGuide } from '../data/visitor-guide';
 import { attractionDetailPhotos, attractionPhotos } from '../data/attraction-photos';
 import { existingVisit } from '../data/existing-visits';
 
@@ -26,16 +28,12 @@ const homeLabel = ui.home;
 const homePath = locale === 'ms' ? '/' : `/${locale}/`;
 const visit = content.visit ?? existingVisit(def.slug, locale);
 const photo = attractionPhotos[def.slug];
-const attraction = content.attraction;
+const guide = visitorGuide(def.slug, locale, content, visit);
+const faq = guide?.faq ?? content.faq;
 const extraPhoto = attractionDetailPhotos[def.slug];
 const localeIndex = { ms: 0, en: 1, zh: 2 }[locale];
-const detailLabels = {
-  ms: { about: `Tentang ${content.h1}`, managed: 'Diurus oleh', contact: 'Rujukan untuk maklumat lawatan', route: 'Laluan lawatan', viewpoint: 'Sudut foto' },
-  en: { about: `About ${content.h1}`, managed: 'Managed by', contact: 'Visitor enquiries', route: 'Visiting route', viewpoint: 'Photo viewpoints' },
-  zh: { about: `关于${content.h1}`, managed: '管理主体', contact: '游览咨询', route: '游览路线', viewpoint: '拍照机位' },
-}[locale];
 const banner = photo?.image || def.image;
-const map = def.slug === 'porta-de-santiago' ? 'https://maps.app.goo.gl/GoR1cJtJjNYFLbq9A' : visit && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${visit.query}, ${visit.address}, Malaysia`)}`;
+const map = def.slug === 'porta-de-santiago' ? 'https://maps.app.goo.gl/GoR1cJtJjNYFLbq9A' : visit && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${visit.query}, ${guide?.address ?? visit.address}, Malaysia`)}`;
 const labels = {
   ms: { facts: 'Maklumat lawatan', manager: 'Pengurusan', transport: 'Cara ke sini', map: 'Buka dalam Google Maps', photo: 'Sumber foto', hours: 'Waktu buka', fee: 'Tiket', source: 'Rujukan pelawat' },
   en: { facts: 'Visitor information', manager: 'Site operator', transport: 'Getting here', map: 'Open in Google Maps', photo: 'Photo source', hours: 'Opening hours', fee: 'Admission', source: 'Visitor reference' },
@@ -63,7 +61,9 @@ const related = def.related
     </nav>
     <div class="eyebrow">{clusterLabel}</div>
     <h1 class="display topic-title">{content.h1}</h1>
-    <p class="lead">{content.intro}</p>
+    <p class="lead">{guide?.tagline ?? content.intro}</p>
+    {guide && <p class="topic-quick-hours">{guide.hours}</p>}
+    {guide?.rating && <p>{guide.rating.score.toFixed(1)} / 5 · {new Intl.NumberFormat(locale).format(guide.rating.count)} {ui.ratingLabel}</p>}
     {map && <p><a class="text-link" href={map}>{labels.map}</a></p>}
     {visit?.rating && (
       <p>{visit.rating.score.toFixed(1)} ({new Intl.NumberFormat(locale).format(visit.rating.count)} {ui.ratingLabel}) · <time datetime={visit.rating.checked}>{visit.rating.checked}</time></p>
@@ -72,16 +72,6 @@ const related = def.related
       <p class="topic-kw">{ui.relatedSearches}: {content.keywords.join(' · ')}</p>
     )}
   </div>
-
-  {attraction && (
-    <div class="container topic-body topic-about">
-      <section class="topic-section" aria-labelledby="attraction-about">
-        <h2 id="attraction-about">{detailLabels.about}</h2>
-        <p><strong>{attraction.responsibility.role === 'contact' ? detailLabels.contact : detailLabels.managed}</strong> · <a class="text-link" href={attraction.responsibility.source}>{attraction.responsibility.name}</a></p>
-        <p>{attraction.background}</p>
-      </section>
-    </div>
-  )}
 
   {banner && (
     <div class="container">
@@ -92,6 +82,18 @@ const related = def.related
     </div>
   )}
 
+  {guide && map && visit ? (
+    <VisitorGuide content={content} locale={locale} guide={guide} map={map} originalSource={visit.source} operator={visit.operator}>
+      {extraPhoto && (
+        <figure slot="detail-photo">
+          <div class="topic-banner">
+            <img src={extraPhoto.image} width="960" height="640" loading="lazy" alt={extraPhoto.alt[localeIndex]} />
+          </div>
+          <figcaption>{extraPhoto.alt[localeIndex]} · <a class="text-link" href={extraPhoto.source}>{labels.photo}</a></figcaption>
+        </figure>
+      )}
+    </VisitorGuide>
+  ) : (
   <div class="container topic-body">
     {visit && (
       <section class="topic-section">
@@ -113,27 +115,8 @@ const related = def.related
         <p>{sec.body}</p>
       </section>
     ))}
-    {attraction && (
-      <>
-        <section class="topic-section">
-          <h2>{detailLabels.route}</h2>
-          <ol>{attraction.route.map((step) => <li>{step}</li>)}</ol>
-        </section>
-        <section class="topic-section">
-          <h2>{detailLabels.viewpoint}</h2>
-          <p>{attraction.viewpoint}</p>
-          {extraPhoto && (
-            <figure>
-              <div class="topic-banner">
-                <img src={extraPhoto.image} width="960" height="640" loading="lazy" alt={extraPhoto.alt[localeIndex]} />
-              </div>
-              <figcaption>{extraPhoto.alt[localeIndex]} · <a class="text-link" href={extraPhoto.source}>{labels.photo}</a></figcaption>
-            </figure>
-          )}
-        </section>
-      </>
-    )}
   </div>
+  )}
 
   {photo && def.image && photo.image !== def.image && (
     <div class="container">
@@ -143,11 +126,11 @@ const related = def.related
     </div>
   )}
 
-  {content.faq.length > 0 && (
+  {faq.length > 0 && (
     <div class="container topic-faq">
       <h2 class="section-title">{ui.faqTitle}</h2>
       <div class="faq-list">
-        {content.faq.map((item, i) => (
+        {faq.map((item, i) => (
           <details open={i === 0}>
             <summary>{item.q}</summary>
             <p>{item.a}</p>

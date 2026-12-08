@@ -245,6 +245,11 @@ footer { background:#221f1c; color:#cfc3b4; padding:3rem 0; }
 .lang-switch a.current{color:#fff;background:var(--brick);border-color:var(--brick)}
 @media (max-width:760px){.lang-switch{margin-left:auto}}
 
-.topic-about { padding-block: .5rem 0; }
-.topic-about + .container .topic-banner { margin-top: 1.25rem; }
 .topic-section ol { list-style: decimal; padding-inline-start: 1.5rem; }
+
+.visitor-facts { width:100%; border-collapse:collapse; font-size:.95rem; overflow-wrap:anywhere; }
+.visitor-facts th, .visitor-facts td { padding:.65rem .75rem; border-bottom:1px solid var(--line); vertical-align:top; text-align:start; }
+.visitor-facts th { width:30%; background:rgba(255,250,240,.65); }
+.visitor-detail h3, #discover h3 { margin:1rem 0 .2rem; font-weight:700; }
+.visitor-guide figcaption { margin-top:.55rem; color:var(--muted); font-size:.85rem; }
+.topic-quick-hours { margin:.5rem 0; }

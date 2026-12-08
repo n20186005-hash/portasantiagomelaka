@@ -503,7 +503,7 @@ export const zhContent: Record<string, TopicContent> = {
       { heading: '到达', body: '从 Porta de Santiago 短爬坡，约几分钟上山。' },
     ],
     faq: [
-      { q: '需要门票吗？', a: '废墟区开放，通常免费参观；请以现场告示为准。' },
+      { q: '需要门票吗？', a: '山顶教堂遗址的公共区域免费参观。' },
       { q: '爬多久？', a: '从 Porta de Santiago 短爬，约几分钟。' },
       { q: '山顶能看到海吗？', a: '可以，从山顶可望向马六甲海峡。' },
       { q: '有遮荫吗？', a: '部分有；正午偏热请带水。' },
@@ -518,7 +518,7 @@ export const zhContent: Record<string, TopicContent> = {
     intro: 'Stadthuys 与基督教堂是荷兰红场最具标志性的红建筑，建于荷兰时代。',
     sections: [
       { heading: 'Stadthuys', body: '这座荷兰行政建筑现设博物馆，是东南亚最古老的荷兰风格建筑之一。' },
-      { heading: '基督教堂', body: '红墙教堂在 Stadthuys 旁，建于 18 世纪，外观可免费看，内部可能按时间开放。' },
+      { heading: '基督教堂', body: '红墙教堂在 Stadthuys 旁，建于 18 世纪，可从公共广场看外观；入内按教堂访客时段安排。' },
       { heading: '到达', body: '从 A Famosa 穿过遗产区步行几分钟。' },
       { heading: '拍照点', body: '红场是顶级拍照处；留意过往车辆。' },
     ],
@@ -623,7 +623,7 @@ export const zhContent: Record<string, TopicContent> = {
       { heading: '人潮提示', body: '周末很忙；早到较易逛。' },
     ],
     faq: [
-      { q: '鸡场街何时活跃？', a: '夜市通常周五至周日下午到晚间；其余店铺日间营业。' },
+      { q: '鸡场街何时活跃？', a: '逛夜市安排在周五至周日。白天可看店屋立面，也能逛沿街店铺。' },
       { q: '离 A Famosa 多远？', a: '穿过遗产区约 10–15 分钟步行。' },
       { q: '适合家庭吗？', a: '适合，但人多，请拉紧儿童。' },
       { q: '有什么特别？', a: '古董、娘惹美食与热闹的遗产氛围。' },

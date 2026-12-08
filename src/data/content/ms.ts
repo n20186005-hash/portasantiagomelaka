@@ -503,7 +503,7 @@ export const msContent: Record<string, TopicContent> = {
       { heading: 'Keadaan', body: 'Runtuhan terbuka; berhati-hati dengan permukaan tidak rata dan angin di puncak.' },
     ],
     faq: [
-      { q: 'Adakah masuk berbayar?', a: 'Kawasan runtuhan terbuka dan biasanya boleh dilawati tanpa tiket; semak notis di lokasi.' },
+      { q: 'Adakah masuk berbayar?', a: 'Kawasan runtuhan di puncak bukit boleh dilawati tanpa tiket.' },
       { q: 'Berapa lama naik bukit?', a: 'Pendakian singkat dari Porta de Santiago, lebih kurang beberapa minit.' },
       { q: 'Ada bayaran masuk?', a: 'Tiada untuk kawasan runtuhan; muzium berdekatan berasingan.' },
       { q: 'Boleh ambil gambar?', a: 'Ya, pandangan ke selat dan dinding batu menjadikan tempat fotogenik.' },
@@ -518,7 +518,7 @@ export const msContent: Record<string, TopicContent> = {
     intro: 'Stadthuys dan Christ Church ialah bangunan merah paling ikonik di Dataran Belanda, dibina pada era Belanda.',
     sections: [
       { heading: 'Stadthuys', body: 'Bangunan administrasi Belanda yang kini menempatkan muzium. Ia antara struktur kayu/batu bergaya Belanda tertua di Asia Tenggara.' },
-      { heading: 'Christ Church', body: 'Gereja berdinding merah di sebelah Stadthuys, dibina pada abad ke-18. Bahagian luar boleh dilihat secara percuma; bahagian dalam mungkin tertakluk kepada waktu.' },
+      { heading: 'Christ Church', body: 'Gereja berdinding merah di sebelah Stadthuys, dibina pada abad ke-18. Lihat bahagian luar dari dataran awam. Untuk ruang dalaman, ikut jadual pelawat paroki.' },
       { heading: 'Dari A Famosa', body: 'Berjalan kaki beberapa minit melalui zon warisan dari Porta de Santiago.' },
       { heading: 'Tips', body: 'Masuk ke muzium Stadthuys berbayar; bahagian luar dan Dataran Belanda percuma dilihat dari luar.' },
     ],
