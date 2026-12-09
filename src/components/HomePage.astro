@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BandaHilirTrafficNotice from './TrafficNotice.astro';
 import { HOME } from '../data/home';
 import { topicsByCluster, CLUSTER_LABELS, getContent, localePath, UI } from '../data/topics';
 import { SITE, canonical, faqSchema } from '../lib/seo';
@@ -196,6 +197,8 @@ const jsonLd = [attractionSchema, faqSchema(h.faq)];
         <div class="eyebrow">{h.transit.eyebrow}</div>
         <h2 class="section-title">{h.transit.title}</h2>
         <p class="lead">{h.transit.lead}</p>
+
+        <BandaHilirTrafficNotice locale={locale} homepage />
 
         <div class="route-grid">
           {h.transit.routes.map((r) => (

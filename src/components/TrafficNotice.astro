@@ -1,0 +1,64 @@
+---
+import type { Locale } from '../data/types';
+
+interface Props {
+  locale: Locale;
+  homepage?: boolean;
+}
+
+const { locale, homepage = false } = Astro.props;
+const Heading = homepage ? 'h3' : 'h2';
+const notice = {
+  ms: {
+    heading: 'Zon Bebas Kenderaan Banda Hilir · Disember 2026',
+    directions: 'Semasa zon berkuat kuasa, ikut papan tanda dan turun daripada teksi atau e-hailing di tempat yang dibenarkan di luar zon. Jika memandu, parkir di luar zon dan berjalan kaki ke Porta de Santiago.',
+    time: 'Waktu tempatan Malaysia',
+    source: 'Notis rasmi MBMB',
+  },
+  en: {
+    heading: 'Banda Hilir vehicle-free zone · December 2026',
+    directions: 'While the zone is in effect, follow posted signs and get out of your taxi or ride-hail at a permitted spot outside the zone. If driving, park outside the zone and walk to Porta de Santiago.',
+    time: 'Malaysia local time',
+    source: 'Official MBMB notice',
+  },
+  zh: {
+    heading: '怡力區無車區 · 2026 年 12 月',
+    directions: '管制期間，搭計程車或網約車請依現場標誌在管制區外可下車的地點下車。自駕請在區外停車，再步行前往聖地牙哥城門。',
+    time: '馬來西亞當地時間',
+    source: 'MBMB 官方公告',
+  },
+}[locale];
+
+const periods = [
+  ['2026-12-10T18:00:00+08:00', '2026-12-15T01:00:00+08:00'],
+  ['2026-12-17T18:00:00+08:00', '2026-12-22T01:00:00+08:00'],
+  ['2026-12-24T18:00:00+08:00', '2026-12-29T01:00:00+08:00'],
+  ['2026-12-31T18:00:00+08:00', '2027-01-04T01:00:00+08:00'],
+] as const;
+const date = new Intl.DateTimeFormat({ ms: 'ms-MY', en: 'en-GB', zh: 'zh-Hant' }[locale], {
+  timeZone: 'Asia/Kuala_Lumpur',
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+const label = (instant: string) => date.format(new Date(instant)) + ' ' + instant.slice(11, 16);
+const end = periods[periods.length - 1][1];
+---
+
+<aside id="banda-hilir-traffic" class={homepage ? 'route' : 'topic-section'} aria-labelledby="banda-hilir-traffic-title" lang={locale === 'zh' ? 'zh-Hant' : undefined} data-ends={end}>
+  <Heading id="banda-hilir-traffic-title">{notice.heading}</Heading>
+  <p>{notice.directions}</p>
+  <p>{notice.time}</p>
+  <ul>
+    {periods.map(([from, to]) => (
+      <li><time datetime={from}>{label(from)}</time> – <time datetime={to}>{label(to)}</time></li>
+    ))}
+  </ul>
+  <p><a class="text-link" href="https://www.mbmb.gov.my/ms/mbmb/pusat-media/pengumuman/pemakluman-waktu-operasi-zon-bebas-kenderaan-zbk-banda-hilir-bagi-bulan-disember-2026">{notice.source}</a></p>
+</aside>
+<script is:inline>
+  const bandaHilirTrafficNotice = document.getElementById('banda-hilir-traffic');
+  if (bandaHilirTrafficNotice && Date.now() >= Date.parse(bandaHilirTrafficNotice.dataset.ends ?? '')) {
+    bandaHilirTrafficNotice.remove();
+  }
+</script>

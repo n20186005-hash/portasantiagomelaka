@@ -11,6 +11,7 @@ import {
 } from '../data/topics';
 
 import VisitorGuide from './VisitorGuide.astro';
+import BandaHilirTrafficNotice from './TrafficNotice.astro';
 import { visitorGuide } from '../data/visitor-guide';
 import { attractionDetailPhotos, attractionPhotos } from '../data/attraction-photos';
 import { existingVisit } from '../data/existing-visits';
@@ -29,6 +30,8 @@ const homePath = locale === 'ms' ? '/' : `/${locale}/`;
 const visit = content.visit ?? existingVisit(def.slug, locale);
 const photo = attractionPhotos[def.slug];
 const guide = visitorGuide(def.slug, locale, content, visit);
+const showBandaHilirTraffic = def.cluster === 'itinerary' ||
+  ['cara-ke-a-famosa', 'tempat-letak-kereta-a-famosa'].includes(def.slug);
 const faq = guide?.faq ?? content.faq;
 const extraPhoto = attractionDetailPhotos[def.slug];
 const localeIndex = { ms: 0, en: 1, zh: 2 }[locale];
@@ -77,6 +80,10 @@ const related = def.related
       <p class="topic-kw">{ui.relatedSearches}: {content.keywords.join(' · ')}</p>
     )}
   </div>
+
+  {showBandaHilirTraffic && (
+    <div class="container topic-body"><BandaHilirTrafficNotice locale={locale} /></div>
+  )}
 
   {banner && (
     <div class="container">

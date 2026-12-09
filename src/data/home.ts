@@ -195,8 +195,8 @@ export const HOME: Record<Locale, HomeContent> = {
         {
           num: '04',
           tag: 'Teksi & e-hailing',
-          title: 'Turun berhampiran Jln Kota',
-          body: 'Teksi atau e-hailing sesuai jika membawa kanak-kanak, warga emas atau bagasi. Minta dihantar ke A Famosa / Porta de Santiago, dan bersedia untuk turun sedikit jauh jika jalan sekitar sesak.',
+          title: 'Turun di tempat yang dibenarkan',
+          body: 'Teksi atau e-hailing sesuai jika membawa kanak-kanak, warga emas atau bagasi. Beritahu pemandu anda menuju ke Porta de Santiago. Semak papan tanda sebelum memilih tempat turun dan berjalan kaki dari luar zon jika akses kenderaan dihadkan.',
         },
         {
           num: '05',
@@ -208,7 +208,7 @@ export const HOME: Record<Locale, HomeContent> = {
           num: '06',
           tag: 'Kereta & parkir',
           title: 'Parkir sebelum zon paling sibuk',
-          body: 'Parkir awam dan komersial terdapat di sekitar Banda Hilir dan pusat beli-belah berdekatan. Hujung minggu serta cuti boleh penuh; ikut papan tanda dan kaedah bayaran parkir tempatan, kemudian berjalan ke gerbang.',
+          body: 'Parkir awam dan komersial terdapat di sekitar Banda Hilir dan pusat beli-belah berdekatan. Hujung minggu serta cuti boleh penuh. Apabila akses kenderaan dihadkan, pilih lot di luar zon, ikut papan tanda dan kaedah bayaran setempat, kemudian berjalan ke gerbang.',
         },
       ],
       mapTitle: 'Peta A Famosa, Banda Hilir, Melaka',
@@ -453,8 +453,8 @@ export const HOME: Record<Locale, HomeContent> = {
         {
           num: '04',
           tag: 'Taxi & e-hailing',
-          title: 'Drop near Jln Kota',
-          body: 'Taxi or e-hailing suits those with children, elderly companions or luggage. Ask to be dropped at A Famosa / Porta de Santiago, and be ready to alight a little further if surrounding roads are congested.',
+          title: 'Get out at a permitted spot',
+          body: 'Taxi or e-hailing suits those with children, elderly companions or luggage. Tell your driver you are heading to Porta de Santiago. Check posted signs before choosing where to get out and walk in from outside the zone when vehicle access is restricted.',
         },
         {
           num: '05',
@@ -466,7 +466,7 @@ export const HOME: Record<Locale, HomeContent> = {
           num: '06',
           tag: 'Car & parking',
           title: 'Park before the busiest zone',
-          body: 'Public and commercial parking can be found around Banda Hilir and nearby shopping centres. Weekends and holidays fill up fast; follow signage and local payment methods, then walk to the gateway.',
+          body: 'Public and commercial parking can be found around Banda Hilir and nearby shopping centres. Spaces fill up fast on weekends and holidays. When vehicle access is restricted, choose a car park outside the zone, follow local signs and payment instructions, then walk to the gateway.',
         },
       ],
       mapTitle: 'Map of A Famosa, Banda Hilir, Melaka',
@@ -711,8 +711,8 @@ export const HOME: Record<Locale, HomeContent> = {
         {
           num: '04',
           tag: '出租车与网约车',
-          title: '在 Jln Kota 附近下车',
-          body: '若带有儿童、长者或行李，出租车或网约车较为合适。请要求送至 A Famosa／Porta de Santiago，若周边道路拥堵，可能需在稍远处下车。',
+          title: '在允許的地點下車',
+          body: '帶小孩、長者或行李時，可搭計程車或網約車。告知司機要前往 Porta de Santiago，依現場標誌選擇下車點；遇車輛管制時，在區外下車再步行前往。',
         },
         {
           num: '05',
@@ -724,7 +724,7 @@ export const HOME: Record<Locale, HomeContent> = {
           num: '06',
           tag: '自驾与停车',
           title: '在最繁忙区域前停车',
-          body: '班达希里尔周边及附近购物中心有公共与商业停车场。周末与假日很快停满；请按指示牌与当地支付方式操作，再步行至城门。',
+          body: 'Banda Hilir 周邊及附近購物中心有公共與商業停車場，週末與假日車位容易停滿。遇車輛管制時，請依標誌在區外停車並按當地方式繳費，再步行至城門。',
         },
       ],
       mapTitle: 'A Famosa、班达希里尔、马六甲地图',

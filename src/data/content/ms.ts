@@ -200,7 +200,7 @@ export const msContent: Record<string, TopicContent> = {
     ],
     faq: [
       { q: 'Bolehkah naik bas terus dari KL ke A Famosa?', a: 'Bas ekspres berhenti di Melaka Sentral. Dari situ, sambung BAS.MY, teksi atau e-hailing ke Banda Hilir, kemudian berjalan ke gerbang.' },
-      { q: 'Adakah e-hailing sampai ke gerbang?', a: 'Ya, tetapi jalan sekitar zon warisan boleh sesak; bersedia untuk turun sedikit jauh dan berjalan.' },
+      { q: 'Adakah e-hailing sampai ke gerbang?', a: 'Semak akses kenderaan sebelum menempah. Apabila sekatan berkuat kuasa, ikut papan tanda untuk turun di luar zon dan berjalan ke gerbang.' },
       { q: 'Berapa lama dari KL?', a: 'Lebih kurang 2 jam bergantung trafik; bas ekspres juga tersedia ke Melaka Sentral.' },
       { q: 'Adakah bas dari lapangan terbang?', a: 'Melaka International Airport lebih dekat secara geografi tetapi penerbangan terhad; teksi atau e-hailing ialah sambungan paling mudah.' },
     ],
@@ -214,7 +214,7 @@ export const msContent: Record<string, TopicContent> = {
     intro: 'Memandu ke A Famosa? Ruang parkir di sekitar zon warisan terhad ketika sibuk. Parkir lebih awal dan teruskan dengan berjalan kaki.',
     sections: [
       { heading: 'Parkir awam & komersial', body: 'Terdapat parkir awam dan komersial di sekitar Banda Hilir, termasuk kawasan pusat beli-belah dan lot berhampiran zon warisan. Kaedah bayaran berbeza mengikut pengendali tempatan.' },
-      { heading: 'Elak waktu puncak', body: 'Hujung minggu serta cuti boleh penuh. Datang lebih awal atau letak di lot yang agak jauh, kemudian berjalan ke Jln Kota.' },
+      { heading: 'Elak waktu puncak', body: 'Hujung minggu serta cuti boleh penuh. Datang lebih awal atau pilih lot di luar zon semasa sekatan kenderaan, kemudian berjalan ke Jln Kota.' },
       { heading: 'Berjalan dari lot', body: 'Kebanyakan lot berjarak berjalan kaki singkat ke gerbang; jarak bergantung lokasi lot dan tahap kesesakan.' },
       { heading: 'Tips pembayaran', body: 'Sediakan wang kecil atau kaedah tanpa tunai; mesin dan aplikasi tempatan mungkin digunakan bergantung pengendali.' },
     ],

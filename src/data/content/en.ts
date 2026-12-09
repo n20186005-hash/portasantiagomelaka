@@ -200,7 +200,7 @@ export const enContent: Record<string, TopicContent> = {
     ],
     faq: [
       { q: 'Is there a direct bus from KL to A Famosa?', a: 'Express buses stop at Melaka Sentral. From there, connect by BAS.MY, taxi or e-hailing to Banda Hilir, then walk to the gate.' },
-      { q: 'Does e-hailing drop at the gate?', a: 'Yes, but roads around the heritage zone can be congested; be ready to alight slightly away and walk.' },
+      { q: 'Does e-hailing drop at the gate?', a: 'Check vehicle access before booking. While restrictions are in effect, follow posted signs to get out outside the zone and walk to the gate.' },
       { q: 'How long from KL?', a: 'Roughly two hours by road depending on traffic; express buses also run to Melaka Sentral.' },
       { q: 'Can I walk from Dutch Square?', a: 'Yes, it is a short walk through the heritage zone to Jln Kota.' },
     ],
@@ -214,7 +214,7 @@ export const enContent: Record<string, TopicContent> = {
     intro: 'Driving to A Famosa? Parking around the heritage zone is limited when busy. Park earlier and continue on foot.',
     sections: [
       { heading: 'Public and commercial lots', body: 'There are public and commercial car parks around Banda Hilir, including near shopping areas and lots close to the heritage zone. Payment methods vary by operator.' },
-      { heading: 'Avoid peak times', body: 'Weekends and public holidays can fill up. Arrive earlier or use a lot slightly further away, then walk to Jln Kota.' },
+      { heading: 'Avoid peak times', body: 'Lots can fill up on weekends and public holidays. Arrive earlier, or choose a car park outside the zone when vehicle restrictions are in effect, then walk to Jln Kota.' },
       { heading: 'Walking distance', body: 'The closest public/commercial lots in Banda Hilir are nearest; walking distance to the gate depends on the specific lot.' },
       { heading: 'Payment tips', body: 'Check signage and local payment methods on arrival. Some lots use machine or app payment.' },
     ],
