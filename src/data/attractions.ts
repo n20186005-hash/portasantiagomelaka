@@ -31,6 +31,10 @@ const sources: Record<string, string> = {
   jmm, perzim, ayer: mapGuide, pantai: mapGuide, kota: jmm,
 };
 const placeSources: Record<string, string> = {
+  "cheng-ho-cultural-museum": "https://www.chengho.my/",
+  "ghost-museum-melaka": "https://visitmelaka.com.my/index.php/nature-adventure/recreation/56-ghost-museum-melaka",
+  "upside-down-house-melaka": "https://www.upsidedownhousemelaka.com.my/index.php?ws=contactus",
+  "the-shore-oceanarium": "https://www.oceanariummelaka.com/index.php/contact",
   'kampung-chetti': 'https://melaka.gov.my/kerajaan/info-negeri/kebudayaan.html',
   'chetti-museum': 'https://visitmelaka.com.my/index.php/culture-heritagemenu/heritage/45-chitty-museum',
   'sri-muthu-mariamman-chetti': 'https://melakachetti.com/our-temples/',
@@ -90,6 +94,10 @@ const labels = {
 } satisfies Record<string, Translation>;
 
 const nextStop: Record<string, string> = {
+  "cheng-ho-cultural-museum": "jonker-walk",
+  "ghost-museum-melaka": "kampung-hulu",
+  "upside-down-house-melaka": "menara-taming-sari",
+  "the-shore-oceanarium": "kampung-morten",
   'cheng-hoon-teng': 'kampung-kling',
   'kampung-kling': 'sri-poyyatha',
   'sri-poyyatha': 'cheng-hoon-teng',
@@ -141,12 +149,22 @@ LOCALES.forEach((locale, i) => {
     const name = [ms, en, zh][i];
     const detail = [msDetail, enDetail, zhDetail][i];
     const related = places.find((p) => p[0] === nextStop[slug]);
-    const next = related ? [related[2], related[1], related[3]][i] : 'Porta de Santiago';
+    const legacyStopNames: Record<string, Translation> = {
+      'menara-taming-sari': ['Menara Taming Sari', 'Menara Taming Sari', '马六甲旋转塔'],
+      'jonker-walk': ['Jonker Walk', 'Jonker Walk', '鸡场街'],
+    };
+    const next = related
+      ? [related[2], related[1], related[3]][i]
+      : legacyStopNames[nextStop[slug]]?.[i] ?? 'Porta de Santiago';
     const tip = [msTip, enTip, zhTip][i];
     const title = [`${name}: Panduan lawatan di Melaka`, `${name}: How to Visit in Melaka`, `${name}游览指南｜马六甲`][i];
     const { background, viewpoint } = attractionDetails[slug];
     const responsibility = attractionManagement[slug];
-    const hours = schedules[slug]?.[i];
+    const upsideDownHouse = slug === 'upside-down-house-melaka';
+    const chengHoMuseum = slug === "cheng-ho-cultural-museum";
+    const ghostMuseum = slug === "ghost-museum-melaka";
+    const oceanarium = slug === 'the-shore-oceanarium';
+    const hours = chengHoMuseum ? ["Isnin–Khamis 09:30–17:15 (kemasukan terakhir 16:30). Jumaat–Ahad dan cuti umum 09:30–18:00 (terakhir 17:15).", "Monday–Thursday 09:30–17:15 (last entry 16:30). Friday–Sunday and public holidays 09:30–18:00 (last entry 17:15).", "周一至周四 09:30–17:15，16:30 停止入场；周五至周日及公共假日 09:30–18:00，17:15 停止入场。"][i] : ghostMuseum ? ["Tourism Melaka menyenaraikan 10:00–19:00 setiap hari. Telefon kaunter jika datang lewat petang.", "Tourism Melaka lists 10:00–19:00 daily. Call the venue if coming late in the afternoon.", "马六甲旅游局列出每日 10:00–19:00。傍晚到访可先致电场馆。"][i] : oceanarium ? ['Setiap hari 10:30–19:00.', 'Daily 10:30–19:00.', '每日 10:30–19:00。'][i] : schedules[slug]?.[i];
     const route = [
       [`Cari pintu masuk di ${address} dengan peta.`, detail, `Sambung ke ${next} jika masih ada masa.`],
       [`Find the entrance or approach on ${address} using the map.`, detail, `Continue to ${next} if time allows.`],
@@ -159,13 +177,41 @@ LOCALES.forEach((locale, i) => {
       h1: name, metaTitle: title, metaDescription: detail, intro: detail, keywords: [],
       sections: [
         { heading: labels.visit[i], body: tip },
-        { heading: labels.etiquette[i], body: etiquette[group][i] },
+        { heading: labels.etiquette[i], body: chengHoMuseum ? [
+          'Baca label sebelum merakam gambar supaya objek pameran dapat dikenal pasti. Semak arahan fotografi sebelum menggunakan denyar.',
+          'Read labels before taking photos so you can identify the objects later. Check gallery rules before using a flash.',
+          '拍展品前先读标签，便于回看时辨认；使用闪光灯前请看展厅提示。',
+        ][i] : ghostMuseum ? [
+          'Tanya petugas tentang bilik gelap dan tangga jika ada yang perlukan laluan lebih mudah.',
+          'Ask staff about the dim rooms and stairs if someone in your group needs an easier route.',
+          '同行者怕黑或上下楼不便时，进馆先向工作人员询问暗室和楼梯分布。',
+        ][i] : oceanarium ? [
+          'Habiskan makanan dan minuman sebelum masuk. Selesaikan semua pameran yang ingin dilihat sebelum keluar kerana tiket hanya untuk sekali masuk.',
+          'Finish food and drinks before entering. See all the exhibits you want before leaving, since admission is for one entry.',
+          '入场前先吃完手上的食物和饮料。门票限进场一次，想看的展区都走完再出场。',
+        ][i] : upsideDownHouse ? [
+          'Ambil giliran apabila set sibuk. Jika memerlukan bantuan untuk bergambar bersama, tanya petugas di ruang pameran.',
+          'Take turns when a set is busy. Ask staff to help if everyone in your group wants to be in the picture.',
+          '布景有人使用时请轮候。全员都想入镜时，可请场内工作人员协助拍照。',
+        ][i] : etiquette[group][i] },
       ],
       faq: [
-        { q: labels.where[i], a: tip },
-        { q: labels.highlight[i], a: background[i] },
+        { q: labels.where[i], a: slug === 'cheng-hoon-teng' ? [
+          'Gunakan pintu depan tokong di 25 Jalan Tokong, Kampung Dua, 75200 Melaka.',
+          'Use the temple’s main gate at 25 Jalan Tokong, Kampung Dua, 75200 Melaka.',
+          '从马六甲 Kampung Dua 的 25 Jalan Tokong 进入青云亭正门，邮编 75200。',
+        ][i] : tip },
+        { q: labels.highlight[i], a: upsideDownHouse ? [
+          'Cari perabot yang mudah dikenali, kemudian susun gaya supaya perabot dan badan kelihatan seimbang selepas foto diputar.',
+          'Start with a piece of furniture you immediately recognize, then pose so it frames your body when the photo is rotated.',
+          '先挑一件一眼能认出来的家具，摆好动作，让照片旋转后家具和人物能构成完整画面。',
+        ][i] : background[i] },
         { q: labels.pair[i], a: next },
-        { q: labels.time[i], a: hours ?? labels.timeAdvice[i] },
+        { q: labels.time[i], a: upsideDownHouse ? [
+          'Rancang untuk tiba sebelum 18:30 pada Isnin–Khamis atau sebelum 20:30 pada Jumaat–Ahad, berdasarkan halaman hubungan. Peruntukkan masa untuk bergambar sebelum tutup.',
+          'Plan to arrive well before 18:30 Monday–Thursday or 20:30 Friday–Sunday, using the contact page schedule, to leave time for photos.',
+          '按馆方联系页，周一至周四请在 18:30 前、周五至周日请在 20:30 前抵达，并给拍照留足时间。',
+        ][i] : hours ?? labels.timeAdvice[i] },
         { q: labels.photo[i], a: viewpoint[i] },
       ],
       updated: '2026-12-08',
@@ -179,7 +225,15 @@ LOCALES.forEach((locale, i) => {
         address: `${address}, Melaka`,
         query: mapName,
         hours,
-        transport: travel[group][i],
+        transport: slug === 'upside-down-house-melaka' ? [
+          'Dari Porta de Santiago, ikut arah Menara Taming Sari, kemudian terus ke Jalan PM 7 di Plaza Mahkota. Semak nombor unit jika menggunakan e-hailing.',
+          'From Porta de Santiago, head towards Menara Taming Sari, then follow the map to Jalan PM 7 in Plaza Mahkota. Check the unit numbers if taking a ride.',
+          '从圣地亚哥城门向马六甲旋转塔方向走，再按地图转入 Plaza Mahkota 的 Jalan PM 7。搭车时核对场馆门牌。',
+        ][i] : slug === 'tengkera-mosque' ? [
+          'Dari Banda Hilir, terus ke Masjid Tengkera melalui Jalan Tengkera. Gunakan e-hailing jika mahu mengurangkan berjalan kaki.',
+          'From Banda Hilir, go directly to Tengkera Mosque via Jalan Tengkera. Take a ride if you prefer a shorter walk.',
+          '从怡力区走 Jalan Tengkera 直达丁格拉清真寺。想少走路可搭网约车。',
+        ][i] : oceanarium || ghostMuseum || chengHoMuseum ? tip : travel[group][i],
         source: placeSources[slug] ?? sources[group] ?? guide,
       },
     } satisfies TopicContent];

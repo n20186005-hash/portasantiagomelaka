@@ -78,7 +78,7 @@ const related = def.related
       <div class="topic-banner">
         <img src={banner} width="1600" height="900" loading="lazy" alt={content.h1} />
       </div>
-      {photo && <p class="topic-kw"><a href={photo.source}>{labels.photo}</a></p>}
+      {photo && <p class="topic-kw"><a href={photo.source}>{labels.photo}</a>{photo.credit && <> · <a href={photo.license}>{photo.credit}</a></>}</p>}
     </div>
   )}
 

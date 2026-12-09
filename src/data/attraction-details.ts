@@ -1,6 +1,23 @@
 type Localized = [ms: string, en: string, zh: string];
 
 export const attractionDetails: Record<string, { background: Localized; viewpoint: Localized }> = {
+  "upside-down-house-melaka": {
+    background: ["Rumah Terbalik Melaka ialah tarikan keluarga moden di Plaza Mahkota. Hiasan rumah yang dipasang terbalik mengubah ruang biasa menjadi latar foto interaktif.",
+      "Upside Down House Melaka is a modern family attraction in Plaza Mahkota. Mounting household furnishings upside down turns an ordinary domestic setting into an interactive photo set.",
+      "马六甲倒置屋是 Plaza Mahkota 的现代亲子景点。场馆把居家陈设上下倒置，让日常室内空间变成游客可以参与的拍摄布景。"],
+    viewpoint: ["Ambil satu foto lebar yang menangkap sudut bilik dan perabot. Semak hasilnya selepas memusingkan imej 180 darjah, kemudian rapatkan bingkai jika perlu.",
+      "Take a wide shot that shows a corner of the room and its furniture. Rotate it 180 degrees to judge the illusion, then tighten the framing if needed.",
+      "先拍一张同时收进房间角落和家具的广角照片，旋转 180 度看效果，再决定是否靠近一点取景。"],
+  },
+  "the-shore-oceanarium": { background: ["The Shore Oceanarium Sdn Bhd mengendalikan tarikan pendidikan ini di dalam kompleks tepi sungai. Ocean Journey menyusun pameran ikan dan karang, Shark Quest dan koleksi cangkerang dalam satu laluan dalaman.", "The Shore Oceanarium Sdn Bhd runs this educational attraction inside the riverside complex. Its Ocean Journey brings together coral and fish displays, Shark Quest and a shell collection along an indoor route.", "这里是 The Shore Oceanarium Sdn Bhd 运营的室内科普场馆。Ocean Journey 以室内通道串起珊瑚与鱼类展缸、Shark Quest 和贝壳收藏。"], viewpoint: ["Di sisi terowong, tunggu sehingga ikan melintas di atas sebelum mengambil foto. Rapatkan kamera ke kaca jika dibenarkan untuk mengurangkan pantulan dan elakkan denyar.", "From the side of the tunnel, wait for fish to pass overhead. Bring the camera close to the glass where allowed to reduce reflections, and keep the flash off.", "在通道一侧等鱼群从头顶经过再拍。允许靠近玻璃的地方，可把镜头贴近一点减少反光，并关闭闪光灯。"] },
+  "ghost-museum-melaka": {
+    background: ["Arca dan bilik bertema menerangkan cerita rakyat tempatan dan luar negara. Pihak muzium menerangkan kepada Bernama bahawa lakaran watak diolah daripada legenda, cerita masyarakat dan gambaran tradisional.", "Sculptures and themed rooms introduce local and overseas folklore. The museum told Bernama that its character designs drew on legends, community stories and traditional depictions.", "立体雕塑和主题房间呈现本地及海外的民间故事。馆方向马新社介绍，角色造型参考了传说、社区口述和传统图像。"],
+    viewpoint: ["Ambil foto papan tanda dari kaki lima. Di dalam, pilih latar yang membenarkan foto dan beri laluan kepada pelawat lain.", "Frame the sign from the public pavement. Indoors, choose a set where photography is permitted and leave room for others to pass.", "在公共人行道取景，把紫色门面和馆名拍进同一张照片。室内选允许拍摄的布景，并让出过道。"],
+  },
+  "cheng-ho-cultural-museum": {
+    background: ["Dr. Tan Ta Sen mengasaskan muzium ini dan membukanya kepada orang ramai pada 2005 menurut laman muzium. Lihat tiang merah, cucur atap berjubin dan balkoni putih di bahagian hadapan sebelum masuk ke galeri.", "Dr. Tan Ta Sen founded the museum. According to the museum, it opened to the public in 2005. Look for red columns, tiled eaves and a white balcony on the façade before entering the galleries.", "文化馆由陈达生博士创办，馆方记载于 2005 年对外开放。入馆前先看门面的红柱、瓦檐和白色栏杆，再走进展厅。"],
+    viewpoint: ["Berdiri di ruang pejalan kaki yang lapang untuk mengambil gambar papan tanda bersama balkoni. Elakkan berdiri di tengah jalan apabila kenderaan lalu.", "From a clear spot on the pavement, frame the museum sign with the balcony. Keep off the roadway when traffic passes.", "在人行道空处把馆名和二楼栏杆框进同一张照片。街上有车辆通行时，不要站到路中间取景。"],
+  },
   "cheng-hoon-teng": {
     background: ["Tokong ini berkembang sebagai pusat ibadat dan kehidupan masyarakat Cina di pelabuhan Melaka. Ukiran kayu, susunan halaman dan hiasan bumbung memperlihatkan kerja pertukangan pada skala yang berbeza.", "The temple grew into a centre of worship and community life in the port of Melaka. Its carved timber, courtyard layout and roof ornaments show craftsmanship at three different scales.", "青云亭在马六甲港口城市的发展中成为华人祭祀与社群活动的场所。木雕、院落和屋脊饰件分别展现了细部、空间与屋顶的工艺。"],
     viewpoint: ["Dari seberang Jalan Tokong, rangka rabung bumbung bersama pintu utama.", "From across Jalan Tokong, frame the roof ridge together with the main entrance.", "从 Jalan Tokong 对侧把屋脊和正门一同入镜。"],

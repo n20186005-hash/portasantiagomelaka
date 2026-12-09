@@ -1,4 +1,21 @@
-export const attractionPhotos: Record<string, { image: string; source: string }> = {
+export const attractionPhotos: Record<string, { image: string; source: string; credit?: string; license?: string }> = {
+  "upside-down-house-melaka": {
+    image: "/images/nearby/upside-down-house-melaka.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Upside_Down_House_Melaka.jpg",
+    credit: "Bylooi · CC BY-SA 4.0",
+    license: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+  "the-shore-oceanarium": {
+    image: "/images/nearby/the-shore-oceanarium.jpg",
+    source: "https://www.oceanariummelaka.com/index.php/explore/ocean-journey",
+  },
+  "ghost-museum-melaka": { image: "/images/nearby/ghost-museum-melaka.jpg", source: "https://www.familyaction.my/activity/ghost-museum-melaka-kampung-dua" },
+  "cheng-ho-cultural-museum": {
+    image: "/images/nearby/cheng-ho-cultural-museum.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Cheng_Ho_Cultural_Museum.JPG",
+    credit: "Chongkian · CC BY-SA 4.0",
+    license: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
   "cheng-hoon-teng": {
     "image": "/images/nearby/cheng-hoon-teng.webp",
     "source": "https://commons.wikimedia.org/wiki/File:2016_Malakka%2C_%C5%9Awi%C4%85tynia_Cheng_Hoon_Teng_%2801%29.jpg"

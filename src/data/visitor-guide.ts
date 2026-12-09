@@ -39,7 +39,11 @@ const visitNotes: Record<string, Localized> = {
   museum: ['Ikut tanda fotografi di setiap galeri. Simpan tiket hingga lawatan selesai.', 'Follow photography signs in each gallery and keep your ticket until the visit is over.', '按展厅标识拍照，参观结束前保留门票。'],
   park: ['Bawa air dan berehat di tempat teduh. Gunakan laluan dan kawasan pemerhatian yang ditetapkan.', 'Bring water and take breaks in the shade. Use designated paths and viewing areas.', '带饮水并在阴凉处休息，使用指定步道与观察区。'],
 };
-const ratingSources: Record<string, [number, number, string]> = {
+const ratingSources: Record<string, [number, number, string, string?]> = {
+  'upside-down-house-melaka': [3.6, 2401, 'https://www.google.com/maps/search/?api=1&query=Upside%20Down%20House%20Melaka%2C%20G12%2C%20G14%2C%20G16%2C%20Jalan%20PM%207%2C%20Plaza%20Mahkota%2C%20Bandar%20Hilir%2C%2075000%2C%20Melaka%2C%20Malaysia', "2026-12-09"],
+  'the-shore-oceanarium': [4.2, 3945, 'https://www.google.com/maps/search/?api=1&query=The%20Shore%20Oceanarium%2C%202F-01%2C%20The%20Shore%20Shopping%20Gallery%2C%20193%20Jalan%20Persisiran%20Bunga%20Raya%2C%2075100%2C%20Melaka%2C%20Malaysia', "2026-12-09"],
+  'ghost-museum-melaka': [4.9, 2179, 'https://www.google.com/maps/search/?api=1&query=Ghost%20Museum%20Melaka%2C%2043%20Jalan%20Kampung%20Hulu%2C%20Kampung%20Dua%2C%2075200%2C%20Melaka%2C%20Malaysia', "2026-12-09"],
+  'cheng-ho-cultural-museum': [4.3, 543, 'https://www.google.com/maps/search/?api=1&query=Cheng%20Ho%20Cultural%20Museum%2C%2051%20Jalan%20Hang%20Jebat%2C%2075200%2C%20Melaka%2C%20Malaysia', "2026-12-09"],
   'cheng-hoon-teng': [4.5, 2871, 'https://www.google.com/travel/hotels/entity/CgoI_-3H7JKKgaUsEAE?gsas=1'],
   'dutch-square': [4.5, 4463, 'https://www.google.com/travel/hotels/entity/CgoI_-3H7JKKgaUsEAE?gsas=1'],
   'melaka-straits-mosque': [4.6, 11737, 'https://www.google.com/travel/hotels/entity/ChgIh9yLse3btuwSGgwvZy8xcTJ3N2dubHQQAQ'],
@@ -70,7 +74,7 @@ export function visitorGuide(slug: string, locale: Locale, content: TopicContent
     { q: ['Bagaimana urusan kemasukan?', 'How does admission work?', '怎样办理入场？'][i], a: fees },
   ];
   const snapshot = ratingSources[slug];
-  const rating = snapshot ? { score: snapshot[0], count: snapshot[1], source: snapshot[2], checked: '2026-12-08' } : undefined;
+  const rating = snapshot ? { score: snapshot[0], count: snapshot[1], source: snapshot[2], checked: snapshot[3] ?? '2026-12-08' } : undefined;
   const oldRoute = [
     [`Mulakan di ${address}.`, experience, 'Kembali ke jalan utama melalui pintu yang sama untuk menyambung ke hentian seterusnya.'],
     [`Start at ${address}.`, experience, 'Return to the main street through the same entrance for your next stop.'],

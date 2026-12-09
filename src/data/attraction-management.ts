@@ -36,6 +36,13 @@ const burialTrust: Responsibility = {
 const hangTuahCouncil: Localized = ['Majlis Perbandaran Hang Tuah Jaya (MPHTJ)', 'Hang Tuah Jaya Municipal Council (MPHTJ)', '汉都亚再也市议会（MPHTJ）'];
 
 export const attractionManagement: Record<string, Responsibility> = {
+  "upside-down-house-melaka": {
+    name: ["Upside Down House Melaka", "Upside Down House Melaka", "Upside Down House Melaka（马六甲倒置屋）"],
+    source: "https://www.upsidedownhousemelaka.com.my/index.php?ws=contactus",
+  },
+  "the-shore-oceanarium": { name: ["The Shore Oceanarium Sdn Bhd", "The Shore Oceanarium Sdn Bhd", "The Shore Oceanarium Sdn Bhd"], source: "https://www.oceanariummelaka.com/index.php/contact" },
+  "ghost-museum-melaka": { name: ["Theme Master (M) Sdn Bhd", "Theme Master (M) Sdn Bhd", "Theme Master (M) Sdn Bhd"], source: "https://www.findglocal.com/MY/Melaka/108183190551177/Ghost-Museum-Melaka" },
+  "cheng-ho-cultural-museum": { name: ["Muzium Budaya Cheng Ho", "Cheng Ho Cultural Museum", "马六甲郑和文化馆"], source: "https://www.chengho.my/" },
   'cheng-hoon-teng': { ...burialTrust, source: 'https://tcclaw.com.my/wp-content/uploads/2025/07/CHENG-HOON-TENG-TEMPLE-INCORPORATION-ACT-1949.pdf#page=10' },
   'kampung-kling': { ...mosqueContact, source: 'https://masjid.islam.gov.my/maklumatDetailMS/1/0403101' },
   'sri-poyyatha': { name: ['Malacca Nagarathar Nattukkottai Chettiar', 'Malacca Nagarathar Nattukkottai Chettiar', '马六甲纳加拉塔尔纳图科泰切蒂亚尔社群'], source: temples },
