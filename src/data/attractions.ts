@@ -95,6 +95,54 @@ const etiquette: Record<keyof typeof travel, Translation> = {
   ayer: ['Bawa air dan pelindung matahari. Untuk lawatan keluarga, tetapkan hentian rehat sebelum memulakan laluan.', 'Bring water and sun protection. On a family visit, decide where to rest before setting off.', '带上饮水和防晒用品。带孩子游览时，出发前先选好休息点。'],
 };
 
+const venueEtiquette: Record<string, Translation> = {
+  'naning-heritage-museum': [
+    "Semasa membaca keterangan di balai bekas penghulu, berdiri di sisi supaya pintu kekal lapang untuk pelawat lain.",
+    "When reading the displays in the former chief’s hall, stand to one side so other visitors can pass through the doorway.",
+    "在旧官邸的议事厅阅读展览说明时，请靠边站，把门口留给进出的访客。",
+  ],
+  'kota-bukit-supai': [
+    "Berhenti di bahagian laluan yang rata sebelum melihat muara. Jauhi tepi cerun ketika memberi laluan kepada pelawat lain.",
+    "Stop on a level part of the path before looking out over the river mouth. Keep away from the slope edge when letting others pass.",
+    "看河口时先在平坦的步道上站稳。给其他访客让路时，避开坡边。",
+  ],
+  'jasin-agriculture-museum': [
+    "Baca label pada alat pertanian dan biarkan alat pameran di tempatnya. Tanya petugas jika ingin tahu cara alat itu digunakan.",
+    "Read the labels by the farming tools and leave the exhibits in place. Ask staff if you’d like to know how a tool was used.",
+    "先看农具旁的展签，不要挪动展品。想了解某件农具怎样操作，可以问馆员。",
+  ],
+  'padang-kemunting-turtle-centre': [
+    "Perhatikan penyu dari kawasan yang dibuka kepada pelawat. Jangan sentuh penyu atau telur, dan biarkan petugas mengendalikan kawasan penetasan.",
+    "Watch the turtles from areas open to visitors. Leave the turtles and eggs undisturbed and let staff handle work in the hatchery.",
+    "在开放给访客的区域观察海龟。请勿触碰海龟或龟蛋，孵化区的作业交由工作人员处理。",
+  ],
+  'al-khawarizmi-astronomy-complex': [
+    "Semasa tayangan planetarium, senyapkan telefon dan malapkan skrin supaya cahaya tidak mengganggu penonton lain.",
+    "During a planetarium show, silence your phone and dim the screen to avoid distracting other visitors.",
+    "观看天象演示时，请将手机调为静音并降低屏幕亮度，以免打扰其他观众。",
+  ],
+  'sim-mow-yu-calligraphy-museum': [
+    "Perhatikan sapuan berus dari jarak yang selesa dan elakkan menyentuh karya. Beri ruang kepada pelawat yang mahu membaca keterangan.",
+    "Look at the brushstrokes from a comfortable distance and avoid touching the works. Leave space for visitors reading the captions.",
+    "欣赏书法笔触时请与作品保持距离，避免触碰，也给阅读展签的访客留出空间。",
+  ],
+  'demang-abdul-ghani-gallery': [
+    "Perlahankan langkah di ambang pintu rumah lama. Jika datang beramai-ramai, masuk bergilir supaya ruang hadapan kekal lapang.",
+    "Slow down at the thresholds of the old house. If you come as a group, enter in turns to keep the front area clear.",
+    "经过老屋门槛时请放慢脚步。多人同行可轮流进入，让前廊保持畅通。",
+  ],
+  'mahkota-parade': [
+    "Sebelum menempah e-hailing, semak nama pintu keluar Mahkota Parade dan maklumkannya kepada pemandu.",
+    "Before booking a ride, check the name of your Mahkota Parade exit and share it with the driver.",
+    "离开 Mahkota Parade 叫车前，先确认出口名称，再告诉司机具体的上车位置。",
+  ],
+  'freeport-afamosa-outlet': [
+    "Apabila hujan, berehat di bahagian berbumbung sebelum meneruskan perjalanan melalui laluan terbuka antara deretan kedai.",
+    "When it rains, pause under cover before continuing along the open-air paths between the shops.",
+    "下雨时可先到有遮挡的位置避雨，再沿露天步道前往下一排商铺。",
+  ],
+};
+
 const schedules: Record<string, Translation> = {
   'chetti-museum': ['Lawatan melalui janji temu. Hubungi komuniti Chetti sebelum datang.', 'Visits are by appointment. Contact the Chetti community before coming.', '按预约开放。出发前请联系仄迪社群。'],
   'butterfly-reptile-sanctuary': ['Harian 09:00–17:30, kemasukan terakhir 16:30.', 'Daily 09:00–17:30, last entry 16:30.', '每日 09:00–17:30，最晚 16:30 入园。'],
@@ -250,7 +298,7 @@ LOCALES.forEach((locale, i) => {
           'Ambil giliran apabila set sibuk. Jika memerlukan bantuan untuk bergambar bersama, tanya petugas di ruang pameran.',
           'Take turns when a set is busy. Ask staff to help if everyone in your group wants to be in the picture.',
           '布景有人使用时请轮候。全员都想入镜时，可请场内工作人员协助拍照。',
-        ][i] : etiquette[group][i] },
+        ][i] : (venueEtiquette[slug] ?? etiquette[group])[i] },
       ],
       faq: [
         { q: labels.where[i], a: slug === 'cheng-hoon-teng' ? [
