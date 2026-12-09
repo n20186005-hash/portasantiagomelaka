@@ -36,6 +36,19 @@ const burialTrust: Responsibility = {
 const hangTuahCouncil: Localized = ['Majlis Perbandaran Hang Tuah Jaya (MPHTJ)', 'Hang Tuah Jaya Municipal Council (MPHTJ)', '汉都亚再也市议会（MPHTJ）'];
 
 export const attractionManagement: Record<string, Responsibility> = {
+  "naning-heritage-museum": { name: ["Perbadanan Muzium Melaka (PERZIM)", "Melaka Museums Corporation (PERZIM)", "马六甲博物馆机构（PERZIM）"], source: "https://www.mpag.gov.my/the-naning-heritage-and-history-museum/" },
+  "pantai-pengkalan-balak": { name: ["Majlis Perbandaran Alor Gajah", "Alor Gajah Municipal Council", "阿罗牙也市议会"], source: "https://www.mpag.gov.my/pengkalan-balak-beach/", role: "contact" },
+  "jasin-agriculture-museum": { name: ["Perbadanan Muzium Melaka (PERZIM)", "Melaka Museums Corporation (PERZIM)", "马六甲博物馆机构（PERZIM）"], source: "https://www.melakahariini.my/perzim-buka-peluang-rakyat-masuk-muzium-luar-bandar-percuma-31-ogos-ini/" },
+  "kota-bukit-supai": { name: ["Majlis Perbandaran Alor Gajah", "Alor Gajah Municipal Council", "阿罗牙也市议会"], source: "https://www.mpag.gov.my/kota-bukit-supai-fort-supai-kuala-linggi/", role: "contact" },
+  "padang-kemunting-turtle-centre": { name: ["Pejabat Perikanan Negeri Melaka", "Melaka State Fisheries Office", "马六甲州渔业局"], source: "https://www.dof.gov.my/en/services/marine-park-resource-management/marine-park-management/" },
+  "al-khawarizmi-astronomy-complex": { name: ["Kompleks Falak Al-Khawarizmi Sdn Bhd (MAIM)", "Kompleks Falak Al-Khawarizmi Sdn Bhd (MAIM)", "Kompleks Falak Al-Khawarizmi Sdn Bhd（马六甲伊斯兰宗教理事会旗下）"], source: "https://www.maim.gov.my/index.php/en/maim-info/subsidiaries-of-maim/kompleks-al-khawarizmi" },
+  "mahkota-parade": { name: ["Hektar Property Services", "Hektar Property Services", "Hektar Property Services"], source: "https://www.hektarreit.com/pdf/reports/Hektar-REIT_Annual-Report-2025.pdf#page=30", role: "contact" },
+  "pantai-tanjung-bidara": { name: ["Majlis Perbandaran Alor Gajah", "Alor Gajah Municipal Council", "阿罗牙也市议会"], source: "https://www.mpag.gov.my/pantai-tanjung-bidara/", role: "contact" },
+  "hang-tuah-well": { name: ["Jabatan Muzium Malaysia", "Department of Museums Malaysia", "马来西亚博物馆局"], source: "https://www.jmm.gov.my/en/perigi-hang-tuah", role: "contact" },
+  "sim-mow-yu-calligraphy-museum": { name: ["Persatuan Peminat Lukisan Dan Kaligrafi Sim", "Persatuan Peminat Lukisan Dan Kaligrafi Sim", "Persatuan Peminat Lukisan Dan Kaligrafi Sim"], source: "https://smymuseum.org.my/", role: "contact" },
+  "demang-abdul-ghani-gallery": { name: ["Perbadanan Muzium Melaka (PERZIM)", "Perbadanan Muzium Melaka (PERZIM)", "Perbadanan Muzium Melaka (PERZIM)"], source: "https://perzim.gov.my/", role: "contact" },
+  "melaka-wonderland": { name: ["Melaka Wonderland Sdn Bhd", "Melaka Wonderland Sdn Bhd", "Melaka Wonderland Sdn Bhd"], source: "https://matfa.org.my/members/amusement-theme-parks-water-parks-resorts/", role: "contact" },
+  "freeport-afamosa-outlet": { name: ["Langkah Reliti Sdn Bhd", "Langkah Reliti Sdn Bhd", "Langkah Reliti Sdn Bhd"], source: "https://www.freeportafamosa.com/strategic-location", role: "contact" },
   "upside-down-house-melaka": {
     name: ["Upside Down House Melaka", "Upside Down House Melaka", "Upside Down House Melaka（马六甲倒置屋）"],
     source: "https://www.upsidedownhousemelaka.com.my/index.php?ws=contactus",
@@ -43,6 +56,11 @@ export const attractionManagement: Record<string, Responsibility> = {
   "the-shore-oceanarium": { name: ["The Shore Oceanarium Sdn Bhd", "The Shore Oceanarium Sdn Bhd", "The Shore Oceanarium Sdn Bhd"], source: "https://www.oceanariummelaka.com/index.php/contact" },
   "ghost-museum-melaka": { name: ["Theme Master (M) Sdn Bhd", "Theme Master (M) Sdn Bhd", "Theme Master (M) Sdn Bhd"], source: "https://www.findglocal.com/MY/Melaka/108183190551177/Ghost-Museum-Melaka" },
   "cheng-ho-cultural-museum": { name: ["Muzium Budaya Cheng Ho", "Cheng Ho Cultural Museum", "马六甲郑和文化馆"], source: "https://www.chengho.my/" },
+  "malaysia-prison-museum": { name: ["Jabatan Penjara Malaysia", "Malaysian Prison Department", "马来西亚监狱局"], source: "https://www.jmm.gov.my/ms/content/muzium-penjara", role: "contact" },
+  "melaka-river-cruise": { name: ["Perbadanan Sungai dan Pantai Melaka (PPSPM)", "Melaka River and Coastal Development Corporation (PPSPM)", "马六甲河与海岸发展机构（PPSPM）"], source: "https://melakarivercruise.my/melaka-river-cruise-main-page/our-service-river-cruise/" },
+  "the-shore-sky-tower": { name: ["The Shore Sky Tower Sdn Bhd", "The Shore Sky Tower Sdn Bhd", "The Shore Sky Tower Sdn Bhd"], source: "https://www.visitmelaka.com.my/index.php/nature-adventure/recreation/138-the-shore-sky-tower" },
+  "hang-tuah-mausoleum": { name: ["Perbadanan Muzium Melaka (PERZIM)", "Melaka Museums Corporation (PERZIM)", "马六甲博物馆机构（PERZIM）"], source: "https://www.malaysiakini.com/news/513632", role: "contact" },
+  "melaka-duck-tour": { name: ["Melaka Duck Tours", "Melaka Duck Tours", "Melaka Duck Tours"], source: "https://www.visitmelaka.com.my/index.php/nature-adventure/recreation/59-melaka-duck-tours", role: "contact" },
   'cheng-hoon-teng': { ...burialTrust, source: 'https://tcclaw.com.my/wp-content/uploads/2025/07/CHENG-HOON-TENG-TEMPLE-INCORPORATION-ACT-1949.pdf#page=10' },
   'kampung-kling': { ...mosqueContact, source: 'https://masjid.islam.gov.my/maklumatDetailMS/1/0403101' },
   'sri-poyyatha': { name: ['Malacca Nagarathar Nattukkottai Chettiar', 'Malacca Nagarathar Nattukkottai Chettiar', '马六甲纳加拉塔尔纳图科泰切蒂亚尔社群'], source: temples },

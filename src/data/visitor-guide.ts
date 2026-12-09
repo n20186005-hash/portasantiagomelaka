@@ -10,12 +10,16 @@ const kinds: Record<string, Localized> = {
   park: ['Tarikan rekreasi', 'Recreation attraction', '休闲游览设施'],
 };
 const areas: Record<string, Localized> = {
+  jasin: ["Jasin", "Jasin", "野新县"],
+  alor: ["Alor Gajah, Melaka", "Alor Gajah, Melaka", "马六甲州阿罗牙也"],
   old: ['Kawasan warisan Melaka', 'Melaka heritage quarter', '马六甲历史街区'],
   river: ['Sungai Melaka dan Kampung Morten', 'Melaka River and Kampung Morten', '马六甲河与摩登村一带'],
   coast: ['Pesisir Melaka', 'Melaka waterfront', '马六甲沿海区域'],
   ayer: ['Ayer Keroh', 'Ayer Keroh', '爱极乐'],
 };
 const accommodation: Record<string, Localized> = {
+  jasin: ["Gunakan pekan Jasin sebagai pangkalan untuk muzium. Atur perjalanan berkereta jika menyambung ke Merlimau.", "Use Jasin town as a base for the museum. Arrange a car ride if continuing to Merlimau.", "可住野新镇方便参观博物馆。下一站若是万里茂，建议另安排车程。"],
+  alor: ["Pilih penginapan di Alor Gajah untuk menerokai kawasan ini; aturkan perjalanan berasingan ke bandar Melaka.", "Stay in Alor Gajah to explore this district; arrange a separate journey to Melaka city.", "想多游览阿罗牙也，可选择当地住宿；前往马六甲市区需另安排车程。"],
   old: ['Menginap di sekitar Jonker Walk untuk berjalan ke tapak warisan. Jika membawa kereta, pilih penginapan dengan tempat letak kereta atau akses ke jalan utama.', 'Stay near Jonker Walk to reach the heritage sites on foot. If driving, choose accommodation with parking or access to a main road.', '想步行串游老城，可住鸡场街周边。自驾可选有停车位或可从主路驶入的住宿。'],
   river: ['Untuk berjalan di tebing pada awal pagi, pilih penginapan antara Kampung Morten dan Jalan Bendahara. Tentukan jambatan untuk pulang sebelum bertolak.', 'For an early riverside walk, stay between Kampung Morten and Jalan Bendahara. Pick your return bridge before setting out.', '想一早沿河散步，可住摩登村与 Jalan Bendahara 之间，出发前认清回程要过的桥。'],
   coast: ['Gunakan Banda Hilir sebagai pangkalan jika lawatan turut meliputi bandar lama. Untuk beberapa hentian pesisir, pilih penginapan berhampiran kawasan pantai yang hendak dilawati.', 'Use Banda Hilir as a base if your trip includes the old town. For several waterfront stops, stay near the stretch of coast you plan to visit.', '还要游览老城，可住怡力区。若主要安排海岸景点，按实际要走的海岸段选住宿。'],
@@ -40,6 +44,13 @@ const visitNotes: Record<string, Localized> = {
   park: ['Bawa air dan berehat di tempat teduh. Gunakan laluan dan kawasan pemerhatian yang ditetapkan.', 'Bring water and take breaks in the shade. Use designated paths and viewing areas.', '带饮水并在阴凉处休息，使用指定步道与观察区。'],
 };
 const ratingSources: Record<string, [number, number, string, string?]> = {
+  'melaka-wonderland': [3.5, 1872, 'https://www.google.com/maps/search/?api=1&query=Melaka%20Wonderland%20Theme%20Park%20%26%20Resort%2C%20Ayer%20Keroh%2C%20Melaka', '2026-12-09'],
+  'freeport-afamosa-outlet': [4.0, 8995, 'https://www.google.com/maps/search/?api=1&query=Freeport%20A%27Famosa%20Outlet%2C%20Jalan%20Kemus%2C%20Alor%20Gajah%2C%20Melaka', '2026-12-09'],
+  'hang-tuah-mausoleum': [4.3, 357, 'https://www.google.com/maps/search/?api=1&query=Hang%20Tuah%20Mausoleum%2C%20Jalan%20Tanjung%20Kling%2C%2076400%20Tanjung%20Kling%2C%20Melaka', "2026-12-09"],
+  'melaka-duck-tour': [3.1, 176, 'https://www.google.com/maps/search/?api=1&query=Melaka%20Duck%20Tours%2C%20Jalan%20Merdeka%2C%20Banda%20Hilir%2C%2075000%20Melaka', "2026-12-09"],
+  "melaka-river-cruise": [4.6, 19, "https://maps.app.goo.gl/qAUppaTfagr48t959", "2026-12-09"],
+  'malaysia-prison-museum': [4.6, 1725, 'https://www.google.com/maps/search/?api=1&query=Malaysia%20Prison%20Museum%2C%20Jalan%20Parameswara%2C%20Kampung%20Bandar%20Hilir%2C%2075000%2C%20Melaka%2C%20Malaysia', "2026-12-09"],
+  'the-shore-sky-tower': [4.2, 2903, 'https://www.google.com/maps/search/?api=1&query=The%20Shore%20Sky%20Tower%2C%20Tower%201%2C%20The%20Shore%20Shopping%20Gallery%2C%20193%20Jalan%20Persisiran%20Bunga%20Raya%2C%2075100%2C%20Melaka%2C%20Malaysia', "2026-12-09"],
   'upside-down-house-melaka': [3.6, 2401, 'https://www.google.com/maps/search/?api=1&query=Upside%20Down%20House%20Melaka%2C%20G12%2C%20G14%2C%20G16%2C%20Jalan%20PM%207%2C%20Plaza%20Mahkota%2C%20Bandar%20Hilir%2C%2075000%2C%20Melaka%2C%20Malaysia', "2026-12-09"],
   'the-shore-oceanarium': [4.2, 3945, 'https://www.google.com/maps/search/?api=1&query=The%20Shore%20Oceanarium%2C%202F-01%2C%20The%20Shore%20Shopping%20Gallery%2C%20193%20Jalan%20Persisiran%20Bunga%20Raya%2C%2075100%2C%20Melaka%2C%20Malaysia', "2026-12-09"],
   'ghost-museum-melaka': [4.9, 2179, 'https://www.google.com/maps/search/?api=1&query=Ghost%20Museum%20Melaka%2C%2043%20Jalan%20Kampung%20Hulu%2C%20Kampung%20Dua%2C%2075200%2C%20Melaka%2C%20Malaysia', "2026-12-09"],
@@ -73,6 +84,16 @@ export function visitorGuide(slug: string, locale: Locale, content: TopicContent
     { q: ['Apakah pilihan jika masa singkat?', 'What should I do on a short visit?', '时间有限，优先看什么？'][i], a: detail.shortVisit[i] },
     { q: ['Bagaimana urusan kemasukan?', 'How does admission work?', '怎样办理入场？'][i], a: fees },
   ];
+  if (slug === 'melaka-wonderland') {
+    extraFaq.push({ q: ['Bila perlu beli e-tiket?', 'When should I buy an e-ticket?', '电子票需要提前多久购买？'][i], a: ['Laman taman menyatakan e-tiket perlu dibeli sekurang-kurangnya dua hari sebelum lawatan; untuk lawatan dalam 48 jam, beli di kaunter.', 'The park says to buy e-tickets at least two days before visiting; for visits within 48 hours, purchase at the counter.', '园方说明电子票须至少提前两天购买；48 小时内到访可在柜台购票。'][i] });
+    extraFaq.push({ q: ['Apa yang perlu disediakan untuk bermain air?', 'What should I bring for water play?', '玩水需要准备什么？'][i], a: ['Bawa pakaian renang, tuala, pakaian salin dan perlindungan matahari. Ikut peraturan pakaian dan arahan petugas.', 'Bring swimwear, towels, a change of clothes and sun protection. Follow the park’s clothing rules and staff instructions.', '带泳衣、毛巾、替换衣物和防晒用品，并遵守园区着装要求及工作人员指引。'][i] });
+    extraFaq.push({ q: ['Adakah aktiviti tasik termasuk dalam tiket?', 'Are lake activities included in admission?', '湖畔活动包含在门票内吗？'][i], a: ['Laman taman menyenaraikan aktiviti tasik secara berasingan. Semak harga serta syarat setiap aktiviti sebelum membeli.', 'The park lists lake activities separately. Check the price and terms of each activity before buying.', '园方将湖畔活动另行列出，购票前请确认各项活动的费用和参加条件。'][i] });
+  }
+  if (slug === 'freeport-afamosa-outlet') {
+    extraFaq.pop();
+    extraFaq.push({ q: ['Bagaimana memilih kedai sebelum datang?', 'How can I choose shops before arriving?', '出发前怎样挑选店铺？'][i], a: ['Gunakan direktori pusat beli-belah di laman rasmi untuk memilih kedai, kemudian semak waktu setiap kedai.', 'Use the mall directory on the official website to choose shops, then check each shop’s hours.', '可先查看商场官网的商户目录，挑选想逛的店铺，再分别确认营业时间。'][i] });
+    extraFaq.push({ q: ['Adakah tempat ini sama dengan kota A Famosa?', 'Is this the historic A Famosa gateway?', '这里是古城门 A Famosa 吗？'][i], a: ['Tidak. Outlet ini di Alor Gajah; Porta de Santiago terletak di Banda Hilir, bandar Melaka. Rancang perjalanan berasingan.', 'No. The outlet is in Alor Gajah; Porta de Santiago is in Banda Hilir, Melaka city. Plan separate journeys.', '不是。奥特莱斯位于阿罗牙也；圣地亚哥城门位于马六甲市怡力区，请分开安排交通。'][i] });
+  }
   const snapshot = ratingSources[slug];
   const rating = snapshot ? { score: snapshot[0], count: snapshot[1], source: snapshot[2], checked: snapshot[3] ?? '2026-12-08' } : undefined;
   const oldRoute = [

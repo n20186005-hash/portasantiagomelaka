@@ -1,3 +1,4 @@
+import { visitorAdmission } from './visitor-admission';
 import { attractionDetails } from './attraction-details';
 import { attractionManagement } from './attraction-management';
 import { places } from './attraction-places';
@@ -31,10 +32,28 @@ const sources: Record<string, string> = {
   jmm, perzim, ayer: mapGuide, pantai: mapGuide, kota: jmm,
 };
 const placeSources: Record<string, string> = {
+  "naning-heritage-museum": "https://www.mpag.gov.my/the-naning-heritage-and-history-museum/",
+  "pantai-pengkalan-balak": "https://www.mpag.gov.my/pengkalan-balak-beach/",
+  "jasin-agriculture-museum": "https://www.melakahariini.my/perzim-buka-peluang-rakyat-masuk-muzium-luar-bandar-percuma-31-ogos-ini/",
+  "kota-bukit-supai": "https://www.mpag.gov.my/kota-bukit-supai-fort-supai-kuala-linggi/",
+  "padang-kemunting-turtle-centre": "https://www.visitmelaka.com.my/index.php/nature-adventure/eco/80-turtle-management-centre",
+  "al-khawarizmi-astronomy-complex": "https://visitmelaka.com.my/index.php/lifestyles/education/101-al-khawarizmi-astronomy-complex",
+  "mahkota-parade": "https://www.mbmb.gov.my/en/tourism/shopping",
+  "pantai-tanjung-bidara": "https://www.mpag.gov.my/tanjung-bidara-beach/",
+  "hang-tuah-well": "https://heritage.gov.my/en/tapak-warisan/list/3.html?clearfilters=0&clearordering=0&limitstart3=0&resetfilters=0",
+  "sim-mow-yu-calligraphy-museum": "https://smymuseum.org.my/history/",
+  "demang-abdul-ghani-gallery": "https://www.heritage.gov.my/en/rumah-penghulu-abdul-ghani-merlimau-melaka.html",
+  "melaka-wonderland": "https://www.melakawonderland.com.my/contact-us/",
+  "freeport-afamosa-outlet": "https://www.mpag.gov.my/freeport-afamosa-outlet-fao/",
+  "the-shore-sky-tower": "https://skytower.theshoremelaka.com/index.php/about-us",
+  "melaka-river-cruise": "https://melakarivercruise.my/melaka-river-cruise-main-page/our-service-river-cruise/",
+  "malaysia-prison-museum": "https://www.visitmelaka.com.my/index.php/culture-heritagemenu/history",
   "cheng-ho-cultural-museum": "https://www.chengho.my/",
   "ghost-museum-melaka": "https://visitmelaka.com.my/index.php/nature-adventure/recreation/56-ghost-museum-melaka",
   "upside-down-house-melaka": "https://www.upsidedownhousemelaka.com.my/index.php?ws=contactus",
   "the-shore-oceanarium": "https://www.oceanariummelaka.com/index.php/contact",
+  "hang-tuah-mausoleum": "https://www.visitmelaka.com.my/index.php/culture-heritagemenu/history",
+  "melaka-duck-tour": "https://www.mbmb.gov.my/ms/pelancongan/bandaraya-melaka/melaka-duck-tour",
   'kampung-chetti': 'https://melaka.gov.my/kerajaan/info-negeri/kebudayaan.html',
   'chetti-museum': 'https://visitmelaka.com.my/index.php/culture-heritagemenu/heritage/45-chitty-museum',
   'sri-muthu-mariamman-chetti': 'https://melakachetti.com/our-temples/',
@@ -94,10 +113,28 @@ const labels = {
 } satisfies Record<string, Translation>;
 
 const nextStop: Record<string, string> = {
+  "naning-heritage-museum": "freeport-afamosa-outlet",
+  "pantai-pengkalan-balak": "padang-kemunting-turtle-centre",
+  "jasin-agriculture-museum": "demang-abdul-ghani-gallery",
+  "kota-bukit-supai": "pantai-tanjung-bidara",
+  "padang-kemunting-turtle-centre": "pantai-tanjung-bidara",
+  "al-khawarizmi-astronomy-complex": "pantai-tanjung-bidara",
+  "mahkota-parade": "menara-taming-sari",
+  "pantai-tanjung-bidara": "hang-tuah-mausoleum",
+  "hang-tuah-well": "st-johns-fort",
+  "sim-mow-yu-calligraphy-museum": "bukit-cina",
+  "demang-abdul-ghani-gallery": "portuguese-settlement",
+  "melaka-wonderland": "melaka-botanical-garden",
+  "freeport-afamosa-outlet": "melaka-botanical-garden",
+  "the-shore-sky-tower": "the-shore-oceanarium",
+  "melaka-river-cruise": "middleburg-bastion",
+  "malaysia-prison-museum": "st-johns-fort",
   "cheng-ho-cultural-museum": "jonker-walk",
   "ghost-museum-melaka": "kampung-hulu",
   "upside-down-house-melaka": "menara-taming-sari",
   "the-shore-oceanarium": "kampung-morten",
+  "hang-tuah-mausoleum": "pantai-klebang",
+  "melaka-duck-tour": "menara-taming-sari",
   'cheng-hoon-teng': 'kampung-kling',
   'kampung-kling': 'sri-poyyatha',
   'sri-poyyatha': 'cheng-hoon-teng',
@@ -157,27 +194,47 @@ LOCALES.forEach((locale, i) => {
       ? [related[2], related[1], related[3]][i]
       : legacyStopNames[nextStop[slug]]?.[i] ?? 'Porta de Santiago';
     const tip = [msTip, enTip, zhTip][i];
-    const title = [`${name}: Panduan lawatan di Melaka`, `${name}: How to Visit in Melaka`, `${name}游览指南｜马六甲`][i];
+    const title = [`${name}: Panduan lawatan di Melaka`, `${name}: How to Visit in Melaka`, slug === "melaka-duck-tour" ? `${name}指南｜马六甲` : `${name}游览指南｜马六甲`][i];
     const { background, viewpoint } = attractionDetails[slug];
     const responsibility = attractionManagement[slug];
     const upsideDownHouse = slug === 'upside-down-house-melaka';
     const chengHoMuseum = slug === "cheng-ho-cultural-museum";
+    const mausoleum = slug === "hang-tuah-mausoleum";
+    const duckTour = slug === "melaka-duck-tour";
+    const outlet = slug === "freeport-afamosa-outlet";
+    const wonderland = slug === "melaka-wonderland";
+    const shoreSkyTower = slug === "the-shore-sky-tower";
+    const riverCruise = slug === "melaka-river-cruise";
+    const prisonMuseum = slug === "malaysia-prison-museum";
     const ghostMuseum = slug === "ghost-museum-melaka";
     const oceanarium = slug === 'the-shore-oceanarium';
-    const hours = chengHoMuseum ? ["Isnin–Khamis 09:30–17:15 (kemasukan terakhir 16:30). Jumaat–Ahad dan cuti umum 09:30–18:00 (terakhir 17:15).", "Monday–Thursday 09:30–17:15 (last entry 16:30). Friday–Sunday and public holidays 09:30–18:00 (last entry 17:15).", "周一至周四 09:30–17:15，16:30 停止入场；周五至周日及公共假日 09:30–18:00，17:15 停止入场。"][i] : ghostMuseum ? ["Tourism Melaka menyenaraikan 10:00–19:00 setiap hari. Telefon kaunter jika datang lewat petang.", "Tourism Melaka lists 10:00–19:00 daily. Call the venue if coming late in the afternoon.", "马六甲旅游局列出每日 10:00–19:00。傍晚到访可先致电场馆。"][i] : oceanarium ? ['Setiap hari 10:30–19:00.', 'Daily 10:30–19:00.', '每日 10:30–19:00。'][i] : schedules[slug]?.[i];
+    const newAttraction = ["sim-mow-yu-calligraphy-museum", "demang-abdul-ghani-gallery", "hang-tuah-well", "mahkota-parade", "pantai-tanjung-bidara", "padang-kemunting-turtle-centre", "al-khawarizmi-astronomy-complex", "kota-bukit-supai", "jasin-agriculture-museum", "naning-heritage-museum", "pantai-pengkalan-balak"].includes(slug);
+    const hours = newAttraction ? visitorAdmission[slug].hours?.[i] : wonderland ? ["Hubungi taman untuk mengesahkan waktu operasi dan tarikan yang dibuka pada hari lawatan.", "Call the park to confirm opening hours and attractions available on your visit date.", "请致电园方确认当天的开放时间与可游玩设施。"][i] : outlet ? ["Laman rasmi menyenaraikan setiap hari 10:00–22:00; semak waktu kedai masing-masing.", "The official site lists daily hours of 10:00–22:00; check individual shop hours.", "官网列出每日 10:00–22:00；各店营业时间请另行查询。"][i] : mausoleum ? ["Rancang lawatan pada waktu siang dan ikut arahan di pintu kawasan.", "Plan a daytime visit and follow instructions at the site entrance.", "建议安排日间游览，并遵守入口处指引。"][i] : duckTour ? ["Hubungi operator atau tanya di kiosk untuk jadual berlepas pada hari lawatan.", "Call the operator or ask at the kiosk for departures on your visit date.", "请致电运营方或向售票处确认当天发车时间。"][i] : shoreSkyTower ? ["Tourism Melaka menyenaraikan Ahad–Khamis 10:30–22:00 dan Jumaat–Sabtu 10:30–23:00.", "Tourism Melaka lists Sunday–Thursday 10:30–22:00 and Friday–Saturday 10:30–23:00.", "马六甲旅游局列出周日至周四 10:30–22:00，周五至周六 10:30–23:00。"][i] : riverCruise ? ["Halaman perkhidmatan menyenaraikan operasi harian 09:00–23:00.", "The service page lists daily operation from 09:00 to 23:00.", "运营方服务页列出每日 09:00–23:00。"][i] : prisonMuseum ? ["Jika merancang lawatan pada hari Isnin, telefon muzium dahulu untuk mengesahkan akses pada hari tersebut.", "If visiting on a Monday, call the museum first to confirm that it is open that day.", "周一前往前，先致电馆方确认当天开馆。"][i] : chengHoMuseum ? ["Isnin–Khamis 09:30–17:15 (kemasukan terakhir 16:30). Jumaat–Ahad dan cuti umum 09:30–18:00 (terakhir 17:15).", "Monday–Thursday 09:30–17:15 (last entry 16:30). Friday–Sunday and public holidays 09:30–18:00 (last entry 17:15).", "周一至周四 09:30–17:15，16:30 停止入场；周五至周日及公共假日 09:30–18:00，17:15 停止入场。"][i] : ghostMuseum ? ["Tourism Melaka menyenaraikan 10:00–19:00 setiap hari. Telefon kaunter jika datang lewat petang.", "Tourism Melaka lists 10:00–19:00 daily. Call the venue if coming late in the afternoon.", "马六甲旅游局列出每日 10:00–19:00。傍晚到访可先致电场馆。"][i] : oceanarium ? ['Setiap hari 10:30–19:00.', 'Daily 10:30–19:00.', '每日 10:30–19:00。'][i] : schedules[slug]?.[i];
     const route = [
       [`Cari pintu masuk di ${address} dengan peta.`, detail, `Sambung ke ${next} jika masih ada masa.`],
       [`Find the entrance or approach on ${address} using the map.`, detail, `Continue to ${next} if time allows.`],
       [`按地图从 ${address} 找到入口或步行接驳点。`, detail, `时间充裕可接着前往${next}。`],
     ][i];
     const mapName = group === 'river' ? ms : en;
-    const nextByCar = slug === 'melaka-straits-mosque' || slug === 'butterfly-reptile-sanctuary';
+    const nextByCar = outlet || slug === "naning-heritage-museum" || slug === "jasin-agriculture-museum" || slug === "kota-bukit-supai" || slug === "pantai-tanjung-bidara" || slug === "hang-tuah-well" || slug === "demang-abdul-ghani-gallery" || slug === 'melaka-straits-mosque' || slug === 'butterfly-reptile-sanctuary';
     if (nextByCar) route[2] = [`Teruskan dengan kereta atau e-hailing ke ${next}.`, `Continue by car or ride-hail to ${next}.`, `如要接着去${next}，建议搭车或自驾。`][i];
     return [slug, {
       h1: name, metaTitle: title, metaDescription: detail, intro: detail, keywords: [],
       sections: [
         { heading: labels.visit[i], body: tip },
-        { heading: labels.etiquette[i], body: chengHoMuseum ? [
+        { heading: labels.etiquette[i], body: mausoleum ? ["Gunakan laluan sedia ada, berpakaian sopan dan beri ruang kepada orang yang berziarah.", "Stay on established paths, dress respectfully and leave space for people paying their respects.", "走现有通道，穿着得体，并给凭吊者留出空间。"][i] : duckTour ? ["Ikut arahan petugas ketika menaiki dan semasa kenderaan berada di air. Jika mudah mabuk, pilih tempat duduk dan persediaan yang sesuai.", "Follow the crew’s instructions when boarding and while on the water. If prone to motion sickness, prepare accordingly.", "登车和水上行驶期间听从工作人员指引；容易晕车或晕船的游客请提前做好准备。"][i] : shoreSkyTower ? [
+  'Makanan, minuman dan haiwan peliharaan tidak dibenarkan di dek. Ikut arahan petugas ketika menggunakan lantai kaca.',
+  'Food, drinks and pets are not allowed on the deck. Follow staff instructions on the glass floor.',
+  '观景台内不允许携带食物、饮料和宠物；在玻璃地板上请听从工作人员指引。',
+ ][i] : riverCruise ? [
+  'Pastikan kanak-kanak ditemani orang dewasa dan ikut arahan petugas ketika naik serta turun dari bot.',
+  'Keep children with an adult and follow crew instructions when boarding and leaving the boat.',
+  '儿童由成人陪同，上下船时听从工作人员指引。',
+ ][i] : prisonMuseum ? [
+ 'Sesetengah pameran membincangkan hukuman penjara. Pilih ruang yang sesuai jika membawa kanak-kanak dan ikuti arahan petugas.',
+ 'Some displays concern prison punishment. Choose exhibits appropriate for children and follow staff instructions.',
+ '部分展览涉及监禁和刑罚。带孩子时可挑选适合的展区，并遵守工作人员指引。',
+ ][i] : chengHoMuseum ? [
           'Baca label sebelum merakam gambar supaya objek pameran dapat dikenal pasti. Semak arahan fotografi sebelum menggunakan denyar.',
           'Read labels before taking photos so you can identify the objects later. Check gallery rules before using a flash.',
           '拍展品前先读标签，便于回看时辨认；使用闪光灯前请看展厅提示。',
@@ -233,7 +290,7 @@ LOCALES.forEach((locale, i) => {
           'Dari Banda Hilir, terus ke Masjid Tengkera melalui Jalan Tengkera. Gunakan e-hailing jika mahu mengurangkan berjalan kaki.',
           'From Banda Hilir, go directly to Tengkera Mosque via Jalan Tengkera. Take a ride if you prefer a shorter walk.',
           '从怡力区走 Jalan Tengkera 直达丁格拉清真寺。想少走路可搭网约车。',
-        ][i] : oceanarium || ghostMuseum || chengHoMuseum ? tip : travel[group][i],
+        ][i] : oceanarium || ghostMuseum || chengHoMuseum || prisonMuseum || riverCruise || shoreSkyTower || mausoleum || duckTour || outlet || wonderland || newAttraction ? tip : travel[group][i],
         source: placeSources[slug] ?? sources[group] ?? guide,
       },
     } satisfies TopicContent];

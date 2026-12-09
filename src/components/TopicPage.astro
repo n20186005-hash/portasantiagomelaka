@@ -33,7 +33,12 @@ const faq = guide?.faq ?? content.faq;
 const extraPhoto = attractionDetailPhotos[def.slug];
 const localeIndex = { ms: 0, en: 1, zh: 2 }[locale];
 const banner = photo?.image || def.image;
-const map = def.slug === 'porta-de-santiago' ? 'https://maps.app.goo.gl/GoR1cJtJjNYFLbq9A' : visit && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${visit.query}, ${guide?.address ?? visit.address}, Malaysia`)}`;
+const verifiedVenueMaps: Record<string, string> = {
+  'pantai-pengkalan-balak': 'https://www.google.com/maps/search/?api=1&query=Pantai%20Pengkalan%20Balak%20Melaka&query_place_id=ChIJa8ySRqD40TERD1w0g_foL1g',
+  'padang-kemunting-turtle-centre': 'https://www.google.com/maps/search/?api=1&query=Padang%20Kemunting%20Turtle%20Conservation%20Centre&query_place_id=ChIJ3TgaC5_40TERPHgQ0omdjb0',
+  'al-khawarizmi-astronomy-complex': 'https://www.google.com/maps?cid=11033304028562539851',
+};
+const map = verifiedVenueMaps[def.slug] ?? (def.slug === 'mahkota-parade' ? 'https://www.google.com/maps/search/?api=1&query=Mahkota%20Parade%2C%20Melaka' : def.slug === 'melaka-river-cruise' ? 'https://maps.app.goo.gl/qAUppaTfagr48t959' : def.slug === 'porta-de-santiago' ? 'https://maps.app.goo.gl/GoR1cJtJjNYFLbq9A' : visit && `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${visit.query}, ${guide?.address ?? visit.address}, Malaysia`)}`);
 const labels = {
   ms: { facts: 'Maklumat lawatan', manager: 'Pengurusan', transport: 'Cara ke sini', map: 'Buka dalam Google Maps', photo: 'Sumber foto', hours: 'Waktu buka', fee: 'Tiket', source: 'Rujukan pelawat' },
   en: { facts: 'Visitor information', manager: 'Site operator', transport: 'Getting here', map: 'Open in Google Maps', photo: 'Photo source', hours: 'Opening hours', fee: 'Admission', source: 'Visitor reference' },
@@ -50,7 +55,7 @@ const related = def.related
   .filter((x): x is { slug: string; cluster: string; h1: string } => Boolean(x));
 ---
 
-<article class="topic">
+<article class:list={["topic", { "topic-freeport": ["freeport-afamosa-outlet", "melaka-wonderland", "sim-mow-yu-calligraphy-museum", "demang-abdul-ghani-gallery", "hang-tuah-well", "mahkota-parade", "pantai-tanjung-bidara", "padang-kemunting-turtle-centre", "al-khawarizmi-astronomy-complex", "kota-bukit-supai", "jasin-agriculture-museum", "naning-heritage-museum", "pantai-pengkalan-balak"].includes(def.slug) }]}>
   <div class="container topic-head">
     <nav class="breadcrumb" aria-label={ui.breadcrumbAria}>
       <a href={homePath}>{homeLabel}</a>

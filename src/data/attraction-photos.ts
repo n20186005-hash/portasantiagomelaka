@@ -1,4 +1,17 @@
 export const attractionPhotos: Record<string, { image: string; source: string; credit?: string; license?: string }> = {
+  "naning-heritage-museum": { image: "/images/nearby/naning-heritage-museum.jpg", source: "https://commons.wikimedia.org/wiki/File:Muzium_Sejarah_dan_Warisan_Naning_01.jpg", credit: "Zahirulnukman · 2024 · CC BY 4.0", license: "https://creativecommons.org/licenses/by/4.0/" },
+  "pantai-pengkalan-balak": { image: "/images/nearby/pantai-pengkalan-balak.jpg", source: "https://commons.wikimedia.org/wiki/File:Sunset_at_Pengkalan_Balak.JPG", credit: "Adiput · Public domain", license: "https://commons.wikimedia.org/wiki/File:Sunset_at_Pengkalan_Balak.JPG" },
+  "jasin-agriculture-museum": { image: "/images/nearby/jasin-agriculture-museum.jpg", source: "https://commons.wikimedia.org/wiki/File:Agriculture_Museum.JPG", credit: "Chongkian · 2015 · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "kota-bukit-supai": { image: "/images/nearby/kota-bukit-supai.jpg", source: "https://commons.wikimedia.org/wiki/File:Wall_of_Fort_Supai.jpg", credit: "AyyanD · 2023 · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "padang-kemunting-turtle-centre": { image: "/images/nearby/padang-kemunting-turtle-centre.jpg", source: "https://commons.wikimedia.org/wiki/File:Turtle_Conservation_and_Information_Center.JPG", credit: "Chongkian · 2015 · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "al-khawarizmi-astronomy-complex": { image: "/images/nearby/al-khawarizmi-astronomy-complex.jpg", source: "https://commons.wikimedia.org/wiki/File:Al-Khawarizmi_Astronomy_Complex.JPG", credit: "Chongkian · 2015 · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "mahkota-parade": { image: "/images/nearby/mahkota-parade.jpg", source: "https://commons.wikimedia.org/wiki/File:Mahkota_Parade.JPG", credit: "Chongkian · 2015 · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "pantai-tanjung-bidara": { image: "/images/nearby/pantai-tanjung-bidara.jpg", source: "https://commons.wikimedia.org/wiki/File:Tanjung_Bidara_Beach.JPG", credit: "Chongkian · 2015 · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "hang-tuah-well": { image: "/images/nearby/hang-tuah-well.jpg", source: "https://commons.wikimedia.org/wiki/File:Hang_Tuah%27s_Well.jpg", credit: "Chongkian · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "sim-mow-yu-calligraphy-museum": { image: "/images/nearby/sim-mow-yu-calligraphy-museum.jpg", source: "https://commons.wikimedia.org/wiki/File:Sim_Mou_Yu_Calligraphy_Museum.jpg", credit: "Chongkian · 2016 · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "demang-abdul-ghani-gallery": { image: "/images/nearby/demang-abdul-ghani-gallery.jpg", source: "https://commons.wikimedia.org/wiki/File:Demang_Abdul_Ghani_Gallery.JPG", credit: "Chongkian · 2015 · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "melaka-wonderland": { image: "/images/nearby/melaka-wonderland.jpg", source: "https://commons.wikimedia.org/wiki/File:Melaka_Wonderland.jpg", credit: "Chongkian · 2015 · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "freeport-afamosa-outlet": { image: "/images/nearby/freeport-afamosa-outlet.jpg", source: "https://commons.wikimedia.org/wiki/File:Freeport_A%27Famosa_Outlet.jpg", credit: "Chongkian · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
   "upside-down-house-melaka": {
     image: "/images/nearby/upside-down-house-melaka.jpg",
     source: "https://commons.wikimedia.org/wiki/File:Upside_Down_House_Melaka.jpg",
@@ -16,6 +29,11 @@ export const attractionPhotos: Record<string, { image: string; source: string; c
     credit: "Chongkian · CC BY-SA 4.0",
     license: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
+  "malaysia-prison-museum": { image: "/images/nearby/malaysia-prison-museum.jpg", source: "https://commons.wikimedia.org/wiki/File:Malaysia_Prison_Museum.JPG", credit: "Chongkian · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "melaka-river-cruise": { image: "/images/nearby/melaka-river-cruise.jpg", source: "https://commons.wikimedia.org/wiki/File:Melaka_River_Cruise.jpg", credit: "Chongkian · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "the-shore-sky-tower": { image: "/images/nearby/the-shore-sky-tower.jpg", source: "https://www.headout.com/shore-sky-tower-melaka-c-3831/" },
+  "hang-tuah-mausoleum": { image: "/images/nearby/hang-tuah-mausoleum.jpg", source: "https://commons.wikimedia.org/wiki/File:Hang_Tuah_Mausoleum.jpg", credit: "Chongkian · CC BY-SA 4.0", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  "melaka-duck-tour": { image: "/images/nearby/melaka-duck-tour.jpg", source: "https://www.mbmb.gov.my/ms/pelancongan/bandaraya-melaka/melaka-duck-tour" },
   "cheng-hoon-teng": {
     "image": "/images/nearby/cheng-hoon-teng.webp",
     "source": "https://commons.wikimedia.org/wiki/File:2016_Malakka%2C_%C5%9Awi%C4%85tynia_Cheng_Hoon_Teng_%2801%29.jpg"

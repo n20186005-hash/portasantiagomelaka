@@ -253,3 +253,7 @@ footer { background:#221f1c; color:#cfc3b4; padding:3rem 0; }
 .visitor-detail h3, #discover h3 { margin:1rem 0 .2rem; font-weight:700; }
 .visitor-guide figcaption { margin-top:.55rem; color:var(--muted); font-size:.85rem; }
 .topic-quick-hours { margin:.5rem 0; }
+
+/* Keep the existing home header intact while accommodating the outlet page title. */
+body:has(.topic-freeport) .site-logo { height: auto; filter: none; }
+@media (max-width: 760px) { body:has(.topic-freeport) .topic-head { padding-top: 12rem; } }

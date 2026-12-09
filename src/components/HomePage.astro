@@ -44,7 +44,7 @@ const langSwitch = (['ms', 'en', 'zh'] as Locale[]).map((code) => ({
 const localePrefix = locale === 'ms' ? '' : `${locale}/`;
 const nav = h.nav.map((n) => ({ label: n.label, href: `/${localePrefix}#${n.id}` }));
 
-const nearbyFeatured = ['cheng-hoon-teng', 'kampung-morten', 'pasar-bridge', 'chetti-museum', 'melaka-straits-mosque', 'melaka-botanical-garden', 'upside-down-house-melaka', 'the-shore-oceanarium', 'ghost-museum-melaka', 'cheng-ho-cultural-museum'];
+const nearbyFeatured = ['cheng-hoon-teng', 'kampung-morten', 'pasar-bridge', 'chetti-museum', 'melaka-straits-mosque', 'melaka-botanical-garden', 'upside-down-house-melaka', 'the-shore-oceanarium', 'ghost-museum-melaka', 'cheng-ho-cultural-museum', 'malaysia-prison-museum', 'melaka-river-cruise', 'the-shore-sky-tower', 'hang-tuah-mausoleum', 'melaka-duck-tour', 'freeport-afamosa-outlet', 'melaka-wonderland', "sim-mow-yu-calligraphy-museum", "demang-abdul-ghani-gallery", "hang-tuah-well", "mahkota-parade", "pantai-tanjung-bidara", "padang-kemunting-turtle-centre", "al-khawarizmi-astronomy-complex", "kota-bukit-supai", "jasin-agriculture-museum", "naning-heritage-museum", "pantai-pengkalan-balak"];
 const allNearby = { ms: 'Lihat semua tarikan berdekatan', en: 'See all nearby attractions', zh: '查看全部周边景点' }[locale];
 const clusterOrder: Cluster[] = ['history', 'visit', 'food', 'nearby', 'itinerary'];
 const mapsUrl = 'https://maps.app.goo.gl/GoR1cJtJjNYFLbq9A';
