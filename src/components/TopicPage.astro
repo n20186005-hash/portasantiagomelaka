@@ -138,6 +138,22 @@ const related = def.related
     </div>
   )}
 
+  {locale === 'en' && def.slug === 'separuh-hari-banda-hilir' && (
+    <div class="container topic-body">
+      <section class="topic-section shore-tour" aria-labelledby="shore-tour-heading">
+        <h2 id="shore-tour-heading">Arriving by cruise ship?</h2>
+        <p>Consider an optional 4–6 hour English-language shore excursion with port pickup and lunch. Confirm your pickup point and return time with the provider. The gateway remains free to visit independently.</p>
+        <a class="shore-tour-link" href="https://www.viator.com/tours/Melaka/Guided-Melaka-Shore-Excursions-From-Cruise-Port-Parameswara-Jetty-With-Lunch/d36678-38355P399?pid=P00339361&amp;mcid=42383&amp;medium=link&amp;campaign=portasantiagomelaka" rel="sponsored">View shore excursion on Viator</a>
+        <p>Affiliate link: we may earn a commission if you book, at no extra cost to you.</p>
+      </section>
+    </div>
+  )}
+  <style>
+    .shore-tour-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 20px; background: #873b2a; color: #fff; border-radius: 6px; text-align: center; max-width: 100%; box-sizing: border-box; }
+    .shore-tour-link:focus-visible { outline: 3px solid #162d51; outline-offset: 3px; }
+    @media (max-width: 600px) { .shore-tour-link { display: flex; width: 100%; } }
+  </style>
+
   {faq.length > 0 && (
     <div class="container topic-faq">
       <h2 class="section-title">{ui.faqTitle}</h2>
