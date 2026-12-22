@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { privacyPages } from '../data/privacy';
+import { LOCALES, type Locale } from '../data/types';
+import { canonical } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const page = privacyPages[locale];
+const alternates = [
+  ...LOCALES.map((code) => ({
+    hreflang: privacyPages[code].htmlLang,
+    href: canonical(privacyPages[code].path),
+  })),
+  { hreflang: 'x-default', href: canonical(privacyPages.ms.path) },
+];
+const langSwitch = LOCALES.map((code) => ({
+  code,
+  label: privacyPages[code].languageLabel,
+  href: privacyPages[code].path,
+}));
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  locale={locale}
+  htmlLang={page.htmlLang}
+  ogLocale={page.ogLocale}
+  alternates={alternates}
+  langSwitch={langSwitch}
+>
+  <article class="topic privacy-page">
+    <div class="container topic-head">
+      <h1 class="display topic-title">{page.title}</h1>
+    </div>
+    <div class="container topic-body">
+      {page.sections.map(({ heading, body, link }) => (
+        <section class="topic-section">
+          <h2>{heading}</h2>
+          <p>{body}</p>
+          {link && <p><a class="text-link" href={link.href}>{link.label}</a></p>}
+        </section>
+      ))}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  :global(body:has(.privacy-page) .site-header) {
+    position: relative;
+    background: var(--ink);
+  }
+
+  :global(body:has(.privacy-page) .lang-switch a) {
+    color: var(--white);
+  }
+
+  .topic-head {
+    max-width: 72ch;
+    padding: 2.5rem 0 0;
+  }
+
+  .topic-body {
+    padding: 1rem 0 2rem;
+  }
+
+  .topic-section {
+    padding: 0;
+  }
+
+  .text-link {
+    color: var(--brick-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+</style>

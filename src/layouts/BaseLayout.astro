@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { SITE } from '../lib/seo';
 import type { Locale } from '../data/types';
+import { privacyPages } from '../data/privacy';
 import { UI, SOURCES, CLUSTER_LABELS } from '../data/topics';
 
 interface Props {
@@ -138,6 +139,7 @@ const siteName = 'Porta de Santiago (A Famosa) Melaka';
         </div>
         <div class="footer-links" aria-label={ui.sourcesTitle}>
           {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          <a href={privacyPages[locale].path}>{privacyPages[locale].title}</a>
         </div>
       </div>
       <div class="container sources" aria-labelledby="tajuk-sumber">
