@@ -46,8 +46,18 @@ export function buildTopic(locale: Locale, slug: string): TopicPageData | null {
 
   const visit = content.visit ?? existingVisit(slug, locale);
   const guide = visitorGuide(slug, locale, content, visit);
+  const pageSchema = slug === 'separuh-hari-banda-hilir' ? {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: content.h1,
+    description: content.metaDescription,
+    mainEntityOfPage: canon,
+    image: canonical(def.image),
+    inLanguage: IN_LANGUAGE[locale],
+    dateModified: content.updated,
+  } : webPageSchema(canon, content.h1, content.metaDescription, IN_LANGUAGE[locale], visit?.query);
   const jsonLd = [
-    webPageSchema(canon, content.h1, content.metaDescription, IN_LANGUAGE[locale], visit?.query),
+    pageSchema,
     breadcrumbSchema(crumbs),
     faqSchema(guide?.faq ?? content.faq),
   ];

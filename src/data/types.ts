@@ -6,6 +6,15 @@ export const DEFAULT_LOCALE: Locale = 'ms';
 
 export type Cluster = 'history' | 'visit' | 'food' | 'nearby' | 'itinerary';
 
+export type TopicLink = { label: string } & ({ href: string } | { slug: string });
+
+interface TopicSection {
+  heading: string;
+  body: string;
+  links?: TopicLink[];
+  stops?: { heading: string; body: string; link: TopicLink }[];
+}
+
 // Kandungan satu topik dalam satu bahasa.
 export interface TopicContent {
   h1: string;
@@ -13,7 +22,8 @@ export interface TopicContent {
   metaDescription: string;
   keywords: string[];
   intro: string;
-  sections: { heading: string; body: string }[];
+  introLinks?: TopicLink[];
+  sections: TopicSection[];
   faq: { q: string; a: string }[];
   updated: string;
   attraction?: {
