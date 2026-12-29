@@ -8,7 +8,7 @@ const { labels } = Astro.props;
 
 const regionalStops: Record<string, [number, number][]> = {
   coast: [[119, 135], [77, 78], [52, 47]],
-  nature: [[198, 104], [190, 119], [220, 75]],
+  nature: [[198, 98], [190, 128], [220, 75]],
   countryside: [[208, 174], [280, 225], [288, 110]],
 };
 
@@ -91,6 +91,10 @@ const cityStops: Record<string, [number, number][]> = {
   .place-label, .water-label { fill: #2d3f34; font-size: 15px; font-weight: 700; }
   .north-arrow { fill: none; stroke: #433c30; stroke-width: 2; stroke-linecap: round; }
   .north-label { fill: #433c30; font-size: 14px; font-weight: 700; text-anchor: middle; }
+  @media (max-width: 480px) {
+    .pin { r: 14px; }
+    .pin-index, .north-label { font-size: 17px; }
+  }
   @media (min-width: 690px) {
     .map-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
