@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MelakaRouteMap from './MelakaRouteMap.astro';
+import { mapCopy, mapRoutes, melakaMapPath } from '../data/melaka-map';
+import { LOCALES, type Locale } from '../data/types';
+import { localePath, UI } from '../data/topics';
+import { breadcrumbSchema, canonical, faqSchema } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = mapCopy[locale];
+const translationIndex = { ms: 0, en: 1, zh: 2 } as const;
+const index = translationIndex[locale];
+const languages = {
+  ms: { html: 'ms-MY', og: 'ms_MY', label: 'Bahasa' },
+  en: { html: 'en', og: 'en_US', label: 'English' },
+  zh: { html: 'zh-Hans', og: 'zh_CN', label: '中文' },
+};
+const path = melakaMapPath(locale);
+const home = locale === 'ms' ? '/' : `/${locale}/`;
+const langSwitch = LOCALES.map((code) => ({
+  code,
+  label: languages[code].label,
+  href: canonical(melakaMapPath(code)),
+}));
+const alternates = [
+  ...langSwitch.map(({ code, href }) => ({ hreflang: languages[code].html, href })),
+  { hreflang: 'x-default', href: canonical(melakaMapPath('ms')) },
+];
+const nav = [
+  { label: UI[locale].home, href: home },
+  { label: copy.routeTitle, href: '#routes' },
+  { label: copy.faqTitle, href: '#faq' },
+];
+const jsonLd = [
+  breadcrumbSchema([{ name: UI[locale].home, path: home }, { name: copy.h1, path }]),
+  faqSchema(copy.faq),
+];
+const travelLinks = [
+  'https://www.met.gov.my/',
+  'https://imigresen-online.imi.gov.my/mdac/main',
+  'https://www.malaysia.travel/about-malaysia/travel-guide',
+  'https://www.malaysia.gov.my/en/topics/mers-999-emergency-line',
+];
+---
+
+<BaseLayout
+  title={copy.title}
+  description={copy.description}
+  path={path}
+  locale={locale}
+  htmlLang={languages[locale].html}
+  ogLocale={languages[locale].og}
+  {alternates}
+  {langSwitch}
+  {nav}
+  {jsonLd}
+  analytics={false}
+>
+  <article class="container map-guide">
+    <header class="guide-head">
+      <h1 class="section-title">{copy.h1}</h1>
+      <p class="lead">{copy.intro}</p>
+    </header>
+
+    <section class="guide-section" aria-labelledby="map-heading">
+      <h2 id="map-heading" class="section-title">{copy.mapTitle}</h2>
+      <MelakaRouteMap labels={copy} />
+      <nav aria-label={copy.routeTitle}>
+        <ul class="route-legend">
+          {mapRoutes.map((route) => (
+            <li>
+              <a href={`#${route.id}`} class="legend-link" style={`--route-color:${route.color}`}>
+                <span class="legend-mark" aria-hidden="true">{route.mark}</span>
+                {route.title[index]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+
+    <section id="routes" class="guide-section" aria-labelledby="routes-heading">
+      <h2 id="routes-heading" class="section-title">{copy.routeTitle}</h2>
+      {mapRoutes.map((route) => (
+        <article id={route.id} class="route-guide" style={`--route-color:${route.color}`}>
+          <h3>{route.title[index]}</h3>
+          <p class="route-plan">{route.plan[index]}</p>
+          <p>{route.intro[index]}</p>
+          <ol class="route-stops">
+            {route.stops.map(([slug, name, details]) => (
+              <li>
+                <h4><a class="text-link" href={localePath(locale, slug)}>{name[index]}</a></h4>
+                <p>{details[index]}</p>
+              </li>
+            ))}
+          </ol>
+          <p>{route.tip[index]}</p>
+          <h4 class="route-sources">{copy.sourceTitle}</h4>
+          <ul class="guide-links">
+            {route.sources.map(([href, label]) => (
+              <li><a class="text-link" href={href}>{label[index]}</a></li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </section>
+
+    <section class="guide-section" aria-labelledby="tips-heading">
+      <h2 id="tips-heading" class="section-title">{copy.tipsTitle}</h2>
+      <dl class="travel-tips">
+        {copy.tips.map(([heading, note]) => (
+          <div><dt>{heading}</dt><dd>{note}</dd></div>
+        ))}
+      </dl>
+      <ul class="guide-links">
+        {travelLinks.map((href, i) => (
+          <li><a class="text-link" href={href}>{copy.links[i]}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="faq" class="guide-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="section-title">{copy.faqTitle}</h2>
+      <div class="faq-list">
+        {copy.faq.map(({ q, a }) => (
+          <details><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  :global(body:has(.map-guide) .site-header) { position: static; background: var(--sea); }
+  :global(body:has(.map-guide) .lang-switch a) { color: var(--white); }
+  :global(body:has(.map-guide) .site-header a:focus-visible) { outline: 2px solid var(--white); outline-offset: 2px; }
+  .map-guide { max-width: 72rem; padding-block: clamp(2rem, 5vw, 4.5rem); overflow-wrap: anywhere; }
+  .guide-head { max-width: 52rem; margin-bottom: 2rem; }
+  .guide-head .section-title { font-size: clamp(2rem, 5vw, 4.5rem); }
+  .guide-section { padding-block: 0; margin-block: 2.25rem; }
+  .guide-section > .section-title { font-size: clamp(1.7rem, 4vw, 2.6rem); margin-bottom: 1rem; }
+  .route-legend, .guide-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+  .legend-link {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 48px;
+    padding: .4rem .7rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .legend-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.75rem;
+    height: 1.75rem;
+    border: 2px dashed var(--route-color);
+    border-radius: 50%;
+    color: var(--route-color);
+  }
+  .route-guide {
+    margin-block: 1rem;
+    padding: clamp(.9rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-inline-start: .3rem solid var(--route-color);
+    border-radius: .9rem;
+    background: var(--white);
+    scroll-margin-top: 7rem;
+  }
+  .route-guide h3 {
+    font: 700 clamp(1.4rem, 3vw, 2rem)/1.25 Georgia, serif;
+    color: var(--route-color);
+    margin-bottom: .45rem;
+  }
+  .route-guide p { margin-block: .5rem .85rem; }
+  .route-plan, .travel-tips dt { font-weight: 750; }
+  .route-stops { padding-inline-start: 1.6rem; margin-block: 1rem; list-style: decimal; }
+  .route-stops li::marker { color: var(--route-color); font-weight: 800; }
+  .route-stops h4, .route-sources { font-weight: 750; }
+  .guide-links { gap: .45rem 1.1rem; margin-block: .5rem 0; }
+  .travel-tips { display: grid; gap: .9rem; margin-block: 1rem; }
+  .travel-tips dd { margin: .15rem 0 0; }
+  .text-link { text-decoration: underline; text-underline-offset: .15em; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--sea); outline-offset: 3px; }
+  @media (max-width: 640px) {
+    :global(body:has(.map-guide) .site-logo) { width: 125px; }
+    :global(body:has(.map-guide) .nav-wrap) { align-items: center; }
+    :global(body:has(.map-guide) .nav-links) { order: 3; width: 100%; max-width: none; }
+  }
+  @media (max-width: 480px) {
+    .route-legend { display: grid; }
+    .legend-link { width: 100%; }
+  }
+</style>

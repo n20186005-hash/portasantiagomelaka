@@ -1,0 +1,97 @@
+---
+import { mapRoutes } from '../data/melaka-map';
+
+interface Props {
+  labels: { mapAlt: string; mapNote: string; city: string; coast: string; core: string; north: string };
+}
+const { labels } = Astro.props;
+
+const regionalStops: Record<string, [number, number][]> = {
+  coast: [[119, 135], [77, 78], [52, 47]],
+  nature: [[198, 104], [190, 119], [220, 75]],
+  countryside: [[208, 174], [280, 225], [288, 110]],
+};
+
+const cityStops: Record<string, [number, number][]> = {
+  heritage: [[253, 148], [218, 123], [180, 86], [126, 59]],
+  family: [[139, 181], [128, 136], [91, 127]],
+};
+---
+
+<figure class="route-map">
+  <div class="map-panels">
+    <svg viewBox="0 0 340 254" width="340" height="254" aria-hidden="true" focusable="false">
+      <rect width="340" height="254" fill="#e0ece6" />
+      <path d="M18 0H340V254H276C252 239 239 225 214 219S182 205 168 183 138 162 126 151 113 133 99 118 80 105 72 88 64 76 55 65 42 55 38 43 29 20 18 0Z" fill="#f6edd7" stroke="#78968b" stroke-width="2" />
+      <path d="M237 0C239 28 228 52 215 68S193 91 185 111 174 140 165 161 159 168 152 173" fill="none" stroke="#a2beb6" stroke-width="3" />
+      <path d="M161 176Q132 155 119 135M161 176Q177 140 198 104M161 176L208 174" class="connector" />
+      {mapRoutes.filter(({ id }) => regionalStops[id]).map(({ id, mark, color }) => (
+        <g style={`color:${color}`}>
+          <polyline class="track" points={regionalStops[id].map(([x, y]) => `${x},${y}`).join(' ')} />
+          {regionalStops[id].map(([x, y], i) => (
+            <g>
+              <circle class="pin" cx={x} cy={y} r="12" />
+              <text class="pin-index" x={x} y={y + 4}>{mark}{i + 1}</text>
+            </g>
+          ))}
+        </g>
+      ))}
+      <circle cx="161" cy="176" r="5" fill="#433c30" />
+      <text x="171" y="197" class="place-label">{labels.core}</text>
+      <text x="14" y="216" class="water-label">{labels.coast}</text>
+      <path d="M308 52V24m-6 9 6-9 6 9" class="north-arrow" />
+      <text x="308" y="67" class="north-label">{labels.north}</text>
+    </svg>
+
+    <svg viewBox="0 0 340 254" width="340" height="254" aria-hidden="true" focusable="false">
+      <rect width="340" height="254" fill="#f6edd7" />
+      <path d="M325-15C294 61 235 30 183 58S165 98 113 105 61 140 31 146-8 150-16 167" fill="none" stroke="#8db3ad" stroke-width="14" />
+      <path d="M323-15C292 61 234 30 184 58S162 98 115 105 65 137 30 146-7 151-16 167" fill="none" stroke="#b4d0c8" stroke-width="7" />
+      <path d="M31 200 100 204 138 183 177 172 226 174 263 148 302 132M116 59 162 82 179 89 224 95 266 125 275 154M130 132 164 135 209 160 260 159" fill="none" stroke="#d0c1a0" stroke-width="2" />
+      <path d="M177 123Q211 99 245 133M179 133Q211 110 239 145" fill="none" stroke="#e0cba6" stroke-width="1.5" />
+      {mapRoutes.filter(({ id }) => cityStops[id]).map(({ id, mark, color }) => (
+        <g style={`color:${color}`}>
+          <polyline class="track" points={cityStops[id].map(([x, y]) => `${x},${y}`).join(' ')} />
+          {cityStops[id].map(([x, y], i) => (
+            <g>
+              <circle class="pin" cx={x} cy={y} r="12" />
+              <text class="pin-index" x={x} y={y + 4}>{mark}{i + 1}</text>
+            </g>
+          ))}
+        </g>
+      ))}
+      <path d="M308 52V24m-6 9 6-9 6 9" class="north-arrow" />
+      <text x="308" y="67" class="north-label">{labels.north}</text>
+      <text x="18" y="235" class="place-label">{labels.city}</text>
+    </svg>
+  </div>
+  <figcaption>{labels.mapAlt} {labels.mapNote}</figcaption>
+</figure>
+
+<style>
+  .route-map { margin: 0; }
+  .map-panels { display: grid; gap: 1rem; }
+  .map-panels svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+  }
+  .route-map figcaption {
+    color: var(--muted);
+    font-size: .95rem;
+    margin-block: .9rem 1.35rem;
+    max-width: 72ch;
+  }
+  .connector { fill: none; stroke: #776c57; stroke-width: 1.4; stroke-dasharray: 2 4; }
+  .track { fill: none; stroke: currentColor; stroke-width: 3; stroke-dasharray: 5 4; stroke-linecap: round; stroke-linejoin: round; }
+  .pin { fill: currentColor; stroke: #fffaf0; stroke-width: 1.5; }
+  .pin-index { fill: #fff; font-size: 11px; font-weight: 750; text-anchor: middle; }
+  .place-label, .water-label { fill: #2d3f34; font-size: 15px; font-weight: 700; }
+  .north-arrow { fill: none; stroke: #433c30; stroke-width: 2; stroke-linecap: round; }
+  .north-label { fill: #433c30; font-size: 14px; font-weight: 700; text-anchor: middle; }
+  @media (min-width: 690px) {
+    .map-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

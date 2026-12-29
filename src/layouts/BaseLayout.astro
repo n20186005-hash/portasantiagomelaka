@@ -17,6 +17,7 @@ interface Props {
   ogLocale: string;
   alternates?: { hreflang: string; href: string }[];
   langSwitch?: { code: Locale; label: string; href: string }[];
+  analytics?: boolean;
   nav?: { label: string; href: string }[];
 }
 
@@ -33,6 +34,7 @@ const {
   alternates = [],
   langSwitch = [],
   nav: navProp,
+  analytics = true,
 } = Astro.props;
 
 const ui = UI[locale];
@@ -96,13 +98,17 @@ const siteName = 'Porta de Santiago (A Famosa) Melaka';
       <script is:inline type="application/ld+json" set:html={JSON.stringify(data)}></script>
     ))}
 
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){window.dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP');
-    </script>
+    {analytics && (
+      <>
+        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
+        <script is:inline>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-HXM22WWPKP');
+        </script>
+      </>
+    )}
   </head>
   <body>
     <header class="site-header">
